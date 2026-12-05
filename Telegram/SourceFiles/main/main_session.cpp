@@ -1,14 +1,14 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "main/main_session.h"
 
-#include "fa/settings/fa_settings.h"
-#include "fa/data/fa_local_store.h"
+#include "dh/settings/dh_settings.h"
+#include "dh/data/dh_local_store.h"
 
 #include "apiwrap.h"
 #include "api/api_peer_colors.h"
@@ -127,7 +127,7 @@ Session::Session(
 , _cachedReactionIconFactory(std::make_unique<ReactionIconFactory>())
 , _supportHelper(Support::Helper::Create(this))
 , _fastButtonsBots(std::make_unique<Support::FastButtonsBots>(this))
-, _faLocalStore(std::make_unique<FAData::LocalStore>(this))
+, _faLocalStore(std::make_unique<DHData::LocalStore>(this))
 , _saveSettingsTimer([=] { saveSettings(); }) {
 	Expects(_settings != nullptr);
 
@@ -283,7 +283,7 @@ rpl::producer<> Session::downloaderTaskFinished() const {
 }
 
 bool Session::premium() const {
-	bool local_premium = FASettings::JsonSettings::GetBool("local_premium");
+	bool local_premium = DHSettings::JsonSettings::GetBool(u"local_premium"_q);
 	if (local_premium) {
 		return true;
 	}

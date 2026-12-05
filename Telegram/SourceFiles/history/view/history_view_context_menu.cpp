@@ -1,14 +1,14 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "history/view/history_view_context_menu.h"
 
-#include "fa/utils/telegram_helpers.h"
-#include "fa/data/fa_local_actions.h"
+#include "dh/utils/telegram_helpers.h"
+#include "dh/data/dh_local_actions.h"
 
 #include "api/api_attached_stickers.h"
 #include "api/api_editing.h"
@@ -1060,7 +1060,7 @@ void AddMessageActions(
 	if (request.item) {
 		MessageDetails(menu, request.item);
 		if (request.selectedItems.empty()) {
-			FAData::AddMessageActions(menu, request.item);
+			DHData::AddMessageActions(menu, request.item);
 		}
 	}
 
@@ -1069,7 +1069,7 @@ void AddMessageActions(
 	AddSendNowAction(menu, request, list);
 	AddDeleteAction(menu, request, list);
 	if (request.overSelection && !request.selectedItems.empty()) {
-		FAData::AddHideSelectedAction(
+		DHData::AddHideSelectedAction(
 			menu,
 			&request.navigation->session(),
 			ExtractIdsList(request.selectedItems),

@@ -1,13 +1,14 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "core/launcher.h"
 
-#include "fa/settings/fa_settings.h"
+#include "dh/settings/dh_settings.h"
+#include "dh/utils/dh_process_protection.h"
 #include "platform/platform_launcher.h"
 #include "platform/platform_specific.h"
 #include "base/options.h"
@@ -322,14 +323,14 @@ void Launcher::init() {
 	prepareSettings();
 	initQtMessageLogging();
 
-	QApplication::setApplicationName(u"FAgramDesktop"_q);
+	QApplication::setApplicationName(u"DHgramDesktop"_q);
 
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
 	// fallback session management is useless for tdesktop since it doesn't have
 	// any "are you sure you want to close this window?" dialogs
-	// but it produces bugs like https://github.com/fajox1/fagramdesktop/issues/5022
-	// and https://github.com/fajox1/fagramdesktop/issues/7549
-	// and https://github.com/fajox1/fagramdesktop/issues/948
+	// but it produces bugs like https://github.com/telegramdesktop/tdesktop/issues/5022
+	// and https://github.com/telegramdesktop/tdesktop/issues/7549
+	// and https://github.com/telegramdesktop/tdesktop/issues/948
 	// more info: https://doc.qt.io/qt-5/qguiapplication.html#isFallbackSessionManagementEnabled
 	QApplication::setFallbackSessionManagementEnabled(false);
 #endif // Qt < 6.0.0
@@ -356,7 +357,7 @@ void Launcher::initHighDpi() {
 }
 
 int Launcher::exec() {
-	FASettings::JsonSettings::Start();
+	DHSettings::JsonSettings::Start();
 	init();
 
 	if (cLaunchMode() == LaunchModeFixPrevious) {
@@ -368,7 +369,10 @@ int Launcher::exec() {
 	// Must be started before Platform is started.
 	Logs::start();
 	base::options::init(cWorkingDir() + "tdata/experimental_options.json");
-	FASettings::JsonSettings::Load();
+	DHSettings::JsonSettings::Load();
+
+	// As early as the settings allow, before plugins and fonts load.
+	DHProcessProtection::Apply();
 
 	// Must be called after options are inited.
 	initHighDpi();
@@ -397,6 +401,10 @@ int Launcher::exec() {
 
 	DEBUG_LOG(("Telegram finished, result: %1").arg(result));
 
+	// Save the settings before a restart starts the next instance,
+	// otherwise it may read the old file.
+	DHSettings::JsonSettings::Finish();
+
 	if (!UpdaterDisabled() && cRestartingUpdate()) {
 		DEBUG_LOG(("Sandbox Info: executing updater to install update."));
 		if (!launchUpdater(UpdaterLaunch::PerformUpdate)) {
@@ -410,7 +418,6 @@ int Launcher::exec() {
 	CrashReports::Finish();
 	ThirdParty::finish();
 	Platform::finish();
-	FASettings::JsonSettings::Finish();
 	Logs::finish();
 
 	return result;

@@ -60,11 +60,11 @@ BEGIN
     BEGIN
         BLOCK "040904b0"
         BEGIN
-            VALUE "CompanyName", "FAteam"
-            VALUE "FileDescription", "FAgram Desktop"
+            VALUE "CompanyName", "DHteam"
+            VALUE "FileDescription", "DHgram Desktop"
             VALUE "FileVersion", "1.1.10.0"
             VALUE "LegalCopyright", "Copyright (C) 2024-2025"
-            VALUE "ProductName", "FAgram Desktop"
+            VALUE "ProductName", "DHgram Desktop"
             VALUE "ProductVersion", "1.1.10.0"
         END
     END

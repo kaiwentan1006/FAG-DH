@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "data/data_peer_values.h"
 
-#include "fa/settings/fa_settings.h"
+#include "dh/settings/dh_settings.h"
 
 #include "lang/lang_keys.h"
 #include "data/data_channel.h"
@@ -403,7 +403,7 @@ rpl::producer<bool> PeerPremiumValue(not_null<PeerData*> peer) {
 }
 
 rpl::producer<bool> AmPremiumValue(not_null<Main::Session*> session) {
-	bool local_premium = FASettings::JsonSettings::GetBool("local_premium");
+	bool local_premium = DHSettings::JsonSettings::GetBool(u"local_premium"_q);
 	if (local_premium) {
 		return rpl::single(true);
 	}

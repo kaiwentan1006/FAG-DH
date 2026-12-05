@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=org.dhgram
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/dhgram

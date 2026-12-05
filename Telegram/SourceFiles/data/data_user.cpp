@@ -1,14 +1,14 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "data/data_user.h"
 
-#include "fa/settings/fa_settings.h"
-#include "fa/utils/telegram_helpers.h"
+#include "dh/settings/dh_settings.h"
+#include "dh/utils/telegram_helpers.h"
 
 #include "api/api_credits.h"
 #include "api/api_global_privacy.h"
@@ -501,16 +501,14 @@ bool UserData::isFake() const {
 }
 
 bool UserData::isPremium() const {
-	if (id) {
-		bool local_premium = FASettings::JsonSettings::GetBool("local_premium");
-		if (local_premium) {
-			if (is_me(id.value)) {
-				return true;
-			}
-		}
+	// Called for almost every message and row: the cheap flag first,
+	// the account loop of is_me() only with local premium turned on.
+	if (flags() & UserDataFlag::Premium) {
+		return true;
 	}
-
-	return flags() & UserDataFlag::Premium;
+	return id
+		&& DHSettings::JsonSettings::GetBool(u"local_premium"_q)
+		&& is_me(id.value);
 }
 
 bool UserData::isBotInlineGeo() const {

@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "history/view/reactions/history_view_reactions.h"
 
-#include "fa/settings/fa_settings.h"
+#include "dh/settings/dh_settings.h"
 
 #include "history/history_item.h"
 #include "history/history.h"
@@ -662,13 +662,13 @@ void InlineList::paintSingleBg(
 		const QRect &fill,
 		const QColor &color,
 		float64 opacity) const {
-	bool use_default_rounding = FASettings::JsonSettings::GetBool("use_default_rounding");
+	bool use_default_rounding = DHSettings::JsonSettings::GetBool(u"use_default_rounding"_q);
 	p.setOpacity(opacity);
 	if (!areTags()) {
 		// const auto radius = fill.height() / 2.;
 		double radius;
 		if (!use_default_rounding) {
-			radius = FASettings::JsonSettings::GetInt("roundness") / 100. * fill.height();
+			radius = DHSettings::JsonSettings::GetInt(u"roundness"_q) / 100. * fill.height();
 		}
 		else {
 			radius = fill.height() / 2.;

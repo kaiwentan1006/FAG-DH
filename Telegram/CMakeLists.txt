@@ -1,8 +1,8 @@
-# This file is part of FAgram Desktop,
+# This file is part of DHgram Desktop,
 # the unofficial Telegram client based on tgd.
 
 # For license and copyright information please follow this link:
-# https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+# https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 
 add_executable(Telegram WIN32 MACOSX_BUNDLE)
 init_non_host_target(Telegram)
@@ -744,46 +744,50 @@ PRIVATE
     export/view/export_view_settings.h
     export/view/export_view_top_bar.cpp
     export/view/export_view_top_bar.h
-    fa/data/entities.h
-    fa/data/fa_local_actions.cpp
-    fa/data/fa_local_actions.h
-    fa/data/fa_local_store.cpp
-    fa/data/fa_local_store.h
-    fa/utils/telegram_helpers.cpp
-    fa/utils/telegram_helpers.h
-    fa/utils/fa_capture_protection.cpp
-    fa/utils/fa_capture_protection.h
-    fa/utils/fa_global_hotkeys.cpp
-    fa/utils/fa_global_hotkeys.h
-    fa/utils/fa_profile_values.cpp
-    fa/utils/fa_profile_values.h
-    fa/settings_menu/fa_settings_menu.cpp
-    fa/settings_menu/fa_settings_menu.h
-    fa/settings_menu/fa_settings_toggles.cpp
-    fa/settings_menu/fa_settings_toggles.h
-    fa/settings/fa_settings.cpp
-    fa/settings/fa_settings.h 
-    fa/settings_menu/sections/fa_general.cpp 
-    fa/settings_menu/sections/fa_general.h
-    fa/settings_menu/sections/fa_chats.cpp 
-    fa/settings_menu/sections/fa_chats.h
-    fa/settings_menu/sections/fa_appearance.cpp
-    fa/settings_menu/sections/fa_appearance.h
-    fa/settings_menu/sections/fa_logs.cpp
-    fa/settings_menu/sections/fa_logs.h
-    fa/url_handlers/fa_url_handlers.cpp
-    fa/url_handlers/fa_url_handlers.h
-    fa/lang/fa_lang.cpp
-    fa/lang/fa_lang.h
-    fa/ui/fa_autoscroll.cpp
-    fa/ui/fa_autoscroll.h
-    fa/ui/fa_media_blur.cpp
-    fa/ui/fa_media_blur.h
-    fa/ui/previews.cpp
-    fa/ui/previews.h
-    fa/fa_version.h
-    fa/ui/menu_item_subtext.cpp
-    fa/ui/menu_item_subtext.h
+    dh/data/entities.h
+    dh/data/dh_local_actions.cpp
+    dh/data/dh_local_actions.h
+    dh/data/dh_local_store.cpp
+    dh/data/dh_local_store.h
+    dh/utils/telegram_helpers.cpp
+    dh/utils/telegram_helpers.h
+    dh/utils/dh_capture_protection.cpp
+    dh/utils/dh_capture_protection.h
+    dh/utils/dh_global_hotkeys.cpp
+    dh/utils/dh_global_hotkeys.h
+    dh/utils/dh_privacy.cpp
+    dh/utils/dh_privacy.h
+    dh/utils/dh_process_protection.cpp
+    dh/utils/dh_process_protection.h
+    dh/utils/dh_profile_values.cpp
+    dh/utils/dh_profile_values.h
+    dh/settings_menu/dh_settings_menu.cpp
+    dh/settings_menu/dh_settings_menu.h
+    dh/settings_menu/dh_settings_toggles.cpp
+    dh/settings_menu/dh_settings_toggles.h
+    dh/settings/dh_settings.cpp
+    dh/settings/dh_settings.h 
+    dh/settings_menu/sections/dh_general.cpp 
+    dh/settings_menu/sections/dh_general.h
+    dh/settings_menu/sections/dh_chats.cpp 
+    dh/settings_menu/sections/dh_chats.h
+    dh/settings_menu/sections/dh_appearance.cpp
+    dh/settings_menu/sections/dh_appearance.h
+    dh/settings_menu/sections/dh_logs.cpp
+    dh/settings_menu/sections/dh_logs.h
+    dh/url_handlers/dh_url_handlers.cpp
+    dh/url_handlers/dh_url_handlers.h
+    dh/lang/dh_lang.cpp
+    dh/lang/dh_lang.h
+    dh/ui/dh_autoscroll.cpp
+    dh/ui/dh_autoscroll.h
+    dh/ui/dh_media_blur.cpp
+    dh/ui/dh_media_blur.h
+    dh/ui/previews.cpp
+    dh/ui/previews.h
+    dh/dh_version.h
+    dh/ui/menu_item_subtext.cpp
+    dh/ui/menu_item_subtext.h
     history/admin_log/history_admin_log_filter.cpp
     history/admin_log/history_admin_log_filter.h
     history/admin_log/history_admin_log_inner.cpp
@@ -1911,9 +1915,9 @@ else()
 endif()
 
 if (build_macstore)
-    set(bundle_identifier "org.fagram")
+    set(bundle_identifier "org.dhgram")
     set(bundle_entitlements "Telegram Lite.entitlements")
-    set(output_name "fagram")
+    set(output_name "dhgram")
     set_target_properties(Telegram PROPERTIES
         XCODE_ATTRIBUTE_FRAMEWORK_SEARCH_PATHS ${libs_loc}/breakpad/src/client/mac/build/Release
     )
@@ -1928,12 +1932,12 @@ if (build_macstore)
     )
 else()
     if (CMAKE_GENERATOR STREQUAL Xcode)
-        set(bundle_identifier "org.fagram$<$<CONFIG:Debug>:Debug>")
+        set(bundle_identifier "org.dhgram$<$<CONFIG:Debug>:Debug>")
     else()
-        set(bundle_identifier "org.fagram")
+        set(bundle_identifier "org.dhgram")
     endif()
     set(bundle_entitlements "Telegram.entitlements")
-    set(output_name "fagram")
+    set(output_name "dhgram")
 endif()
 
 if (CMAKE_GENERATOR STREQUAL Xcode)
@@ -1979,7 +1983,7 @@ get_property(is_multi_config GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
 if (APPLE
     OR is_multi_config
     OR NOT CMAKE_EXECUTABLE_SUFFIX STREQUAL ""
-    OR NOT "${output_name}" STREQUAL "fagram")
+    OR NOT "${output_name}" STREQUAL "dhgram")
     set(output_folder ${CMAKE_BINARY_DIR})
 else()
     set(output_folder ${CMAKE_BINARY_DIR}/bin)
@@ -2153,21 +2157,21 @@ endif()
 
 if (LINUX AND DESKTOP_APP_USE_PACKAGED)
     include(GNUInstallDirs)
-    configure_file("../lib/xdg/org.fagram.service" "${CMAKE_CURRENT_BINARY_DIR}/org.fagram.service" @ONLY)
-    configure_file("../lib/xdg/org.fagram.metainfo.xml" "${CMAKE_CURRENT_BINARY_DIR}/org.fagram.metainfo.xml" @ONLY)
-    generate_appdata_changelog(Telegram "${CMAKE_SOURCE_DIR}/changelog.txt" "${CMAKE_CURRENT_BINARY_DIR}/org.fagram.metainfo.xml")
+    configure_file("../lib/xdg/org.dhgram.service" "${CMAKE_CURRENT_BINARY_DIR}/org.dhgram.service" @ONLY)
+    configure_file("../lib/xdg/org.dhgram.metainfo.xml" "${CMAKE_CURRENT_BINARY_DIR}/org.dhgram.metainfo.xml" @ONLY)
+    generate_appdata_changelog(Telegram "${CMAKE_SOURCE_DIR}/changelog.txt" "${CMAKE_CURRENT_BINARY_DIR}/org.dhgram.metainfo.xml")
     install(TARGETS Telegram RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}" BUNDLE DESTINATION "${CMAKE_INSTALL_BINDIR}")
-    install(FILES "Resources/art/icon16.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/16x16/apps" RENAME "org.fagram.png")
-    install(FILES "Resources/art/icon32.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/32x32/apps" RENAME "org.fagram.png")
-    install(FILES "Resources/art/icon48.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/48x48/apps" RENAME "org.fagram.png")
-    install(FILES "Resources/art/icon64.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps" RENAME "org.fagram.png")
-    install(FILES "Resources/art/icon128.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/128x128/apps" RENAME "org.fagram.png")
-    install(FILES "Resources/art/icon256.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/256x256/apps" RENAME "org.fagram.png")
-    install(FILES "Resources/art/icon512.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/512x512/apps" RENAME "org.fagram.png")
-    install(FILES "Resources/icons/tray_monochrome.svg" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/symbolic/apps" RENAME "org.fagram-symbolic.svg")
-    install(FILES "Resources/icons/tray_monochrome_attention.svg" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/symbolic/apps" RENAME "org.fagram-attention-symbolic.svg")
-    install(FILES "Resources/icons/tray_monochrome_mute.svg" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/symbolic/apps" RENAME "org.fagram-mute-symbolic.svg")
-    install(FILES "../lib/xdg/org.fagram.desktop" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/applications")
-    install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.fagram.service" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/dbus-1/services")
-    install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.fagram.metainfo.xml" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/metainfo")
+    install(FILES "Resources/art/icon16.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/16x16/apps" RENAME "org.dhgram.png")
+    install(FILES "Resources/art/icon32.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/32x32/apps" RENAME "org.dhgram.png")
+    install(FILES "Resources/art/icon48.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/48x48/apps" RENAME "org.dhgram.png")
+    install(FILES "Resources/art/icon64.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/64x64/apps" RENAME "org.dhgram.png")
+    install(FILES "Resources/art/icon128.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/128x128/apps" RENAME "org.dhgram.png")
+    install(FILES "Resources/art/icon256.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/256x256/apps" RENAME "org.dhgram.png")
+    install(FILES "Resources/art/icon512.png" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/512x512/apps" RENAME "org.dhgram.png")
+    install(FILES "Resources/icons/tray_monochrome.svg" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/symbolic/apps" RENAME "org.dhgram-symbolic.svg")
+    install(FILES "Resources/icons/tray_monochrome_attention.svg" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/symbolic/apps" RENAME "org.dhgram-attention-symbolic.svg")
+    install(FILES "Resources/icons/tray_monochrome_mute.svg" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/symbolic/apps" RENAME "org.dhgram-mute-symbolic.svg")
+    install(FILES "../lib/xdg/org.dhgram.desktop" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/applications")
+    install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.dhgram.service" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/dbus-1/services")
+    install(FILES "${CMAKE_CURRENT_BINARY_DIR}/org.dhgram.metainfo.xml" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/metainfo")
 endif()

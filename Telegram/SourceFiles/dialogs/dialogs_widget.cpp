@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "dialogs/dialogs_widget.h"
 
-#include "fa/settings/fa_settings.h"
+#include "dh/settings/dh_settings.h"
 
 #include "base/call_delayed.h"
 #include "base/qt/qt_key_modifiers.h"
@@ -1346,7 +1346,7 @@ void Widget::setupMainMenuToggle() {
 }
 
 void Widget::setupStories() {
-	bool hide_stories = FASettings::JsonSettings::GetBool("hide_stories");
+	bool hide_stories = DHSettings::JsonSettings::GetBool(u"hide_stories"_q);
 	if (hide_stories) {
 		return;
 	}

@@ -1,9 +1,9 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "platform/win/main_window_win.h"
 
@@ -29,7 +29,7 @@ https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
 #include "window/themes/window_theme.h"
 #include "window/window_controller.h"
 #include "history/history.h"
-#include "fa/utils/fa_capture_protection.h"
+#include "dh/utils/dh_capture_protection.h"
 
 #include <QtWidgets/QStyleFactory>
 #include <QtWidgets/QApplication>
@@ -312,13 +312,13 @@ MainWindow::MainWindow(not_null<Window::Controller*> controller)
 }
 
 bool MainWindow::hidePreviewContent() const {
-	return Core::App().passcodeLocked() || FACaptureProtection::Active();
+	return Core::App().passcodeLocked() || DHCaptureProtection::Active();
 }
 
 void MainWindow::setupPreviewPasscodeLock() {
 	rpl::combine(
 		Core::App().passcodeLockValue(),
-		FACaptureProtection::ActiveValue()
+		DHCaptureProtection::ActiveValue()
 	) | rpl::start_with_next([=](bool locked, bool protectedFromCapture) {
 		// Use iconic bitmap instead of the window content if passcoded
 		// or hidden from screen capture.

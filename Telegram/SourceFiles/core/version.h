@@ -1,9 +1,9 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #pragma once
 
@@ -18,10 +18,10 @@ https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
 #endif // TDESKTOP_ALLOW_CLOSED_ALPHA
 
 // used in Updater.cpp and Setup.iss for Windows
-constexpr auto AppId = "{bce922fb-9080-4f17-b79a-6d7ecfc98e00}"_cs;
+constexpr auto AppId = "{f59073bb-5919-4c87-99af-e8eb909cb07d}"_cs;
 constexpr auto AppNameOld = "Telegram Win (Unofficial)"_cs;
-constexpr auto AppName = "FAgram Desktop"_cs;
-constexpr auto AppFile = "FAgram"_cs;
+constexpr auto AppName = "DHgram Desktop"_cs;
+constexpr auto AppFile = "DHgram"_cs;
 constexpr auto AppVersion = 1000110;
 constexpr auto AppVersionStr = "1.1.10";
 constexpr auto AppBetaVersion = false;

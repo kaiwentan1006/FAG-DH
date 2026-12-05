@@ -1,3 +1,0 @@
-[D-BUS Service]
-Name=org.fagram
-Exec=@CMAKE_INSTALL_FULL_BINDIR@/fagram

@@ -1,11 +1,11 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop application for the Telegram messaging service.
 */
 #include "boxes/about_box.h"
 
-#include "fa/lang/fa_lang.h"
-#include "fa/fa_version.h"
+#include "dh/lang/dh_lang.h"
+#include "dh/dh_version.h"
 
 #include "lang/lang_keys.h"
 #include "mainwidget.h"
@@ -33,28 +33,28 @@ the unofficial desktop application for the Telegram messaging service.
 namespace {
 
 rpl::producer<TextWithEntities> Text1() {
-	return tr::lng_fa_about_text1(
+	return tr::lng_dh_about_text1(
 		lt_api_link,
-		tr::lng_fa_about_text1_api(
+		tr::lng_dh_about_text1_api(
 		) | Ui::Text::ToLink("https://core.telegram.org/api"),
 		Ui::Text::WithEntities);
 }
 
 rpl::producer<TextWithEntities> Text2() {
-	return tr::lng_fa_about_text2(
+	return tr::lng_dh_about_text2(
 		lt_gpl_link,
 		rpl::single(Ui::Text::Link(
 			"GNU GPL",
-			"https://github.com/fajox1/fagramdesktop/blob/master/LICENSE")),
+			"https://github.com/kaiwentan1006/FAG-DH/blob/main/LICENSE")),
 		lt_github_link,
 		rpl::single(Ui::Text::Link(
 			"GitHub",
-			"https://github.com/fajox1/fagramdesktop")),
+			"https://github.com/kaiwentan1006/FAG-DH")),
 		Ui::Text::WithEntities);
 }
 
 rpl::producer<TextWithEntities> Text3() {
-	return tr::lng_fa_about_text3(
+	return tr::lng_dh_about_text3(
 		lt_faq_link,
 		tr::lng_about_text3_faq() | Ui::Text::ToLink(telegramFaqLink()),
 		Ui::Text::WithEntities);
@@ -63,7 +63,7 @@ rpl::producer<TextWithEntities> Text3() {
 } // namespace
 
 void AboutBox(not_null<Ui::GenericBox*> box) {
-	box->setTitle(rpl::single(u"FAgram Desktop"_q));
+	box->setTitle(rpl::single(u"DHgram Desktop"_q));
 
 	auto layout = box->verticalLayout();
 

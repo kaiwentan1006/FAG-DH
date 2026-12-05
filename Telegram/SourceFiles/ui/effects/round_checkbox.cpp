@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "ui/effects/round_checkbox.h"
 
-#include "fa/settings/fa_settings.h"
+#include "dh/settings/dh_settings.h"
 
 #include "ui/rp_widget.h"
 #include "ui/ui_utility.h"
@@ -415,14 +415,14 @@ void RoundImageCheckbox::paint(Painter &p, int x, int y, int outerWidth) const {
 			const auto pen = QPen(
 				segments ? _segments.front().brush : _st.selectFg->b,
 				segments ? _segments.front().width : _st.selectWidth);
-			bool use_default_rounding = FASettings::JsonSettings::GetBool("use_default_rounding");
+			bool use_default_rounding = DHSettings::JsonSettings::GetBool(u"use_default_rounding"_q);
 			p.setPen(pen);
 			if (!radius) {
 				if (!use_default_rounding) {
 					p.drawRoundedRect(
 						outline,
-				 		outline.height() * FASettings::JsonSettings::GetInt("roundness") / 100, 
-						outline.width() * FASettings::JsonSettings::GetInt("roundness") / 100);
+				 		outline.height() * DHSettings::JsonSettings::GetInt(u"roundness"_q) / 100, 
+						outline.width() * DHSettings::JsonSettings::GetInt(u"roundness"_q) / 100);
 				}
 				else {
 					p.drawEllipse(outline);

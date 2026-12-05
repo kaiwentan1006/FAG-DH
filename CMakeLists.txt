@@ -1,9 +1,9 @@
 
-# This file is part of FAgram Desktop,
+# This file is part of DHgram Desktop,
 # the unofficial Telegram client based on Telegram Desktop.
 
 # For license and copyright information please follow this link:
-# https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+# https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 
 
 cmake_minimum_required(VERSION 3.25...3.31)
@@ -17,8 +17,8 @@ desktop_app_parse_version(Telegram/build/version)
 project(Telegram
     LANGUAGES C CXX
     VERSION ${desktop_app_version_cmake}
-    DESCRIPTION "FAgram Desktop"
-    HOMEPAGE_URL "https://t.me/FAgramClient"
+    DESCRIPTION "DHgram Desktop"
+    HOMEPAGE_URL "https://github.com/kaiwentan1006/FAG-DH"
 )
 
 if (APPLE)

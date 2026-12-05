@@ -1,8 +1,8 @@
-# This file is part of FAgram Desktop,
+# This file is part of DHgram Desktop,
 # the unofficial Telegram client based on tgd.
 
 # For license and copyright information please follow this link:
-# https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+# https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 
 function(generate_scheme target_name script scheme_files)
     find_package(Python3 REQUIRED)

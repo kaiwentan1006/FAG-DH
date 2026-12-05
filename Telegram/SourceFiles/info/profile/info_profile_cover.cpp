@@ -1,9 +1,9 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "info/profile/info_profile_cover.h"
 
@@ -53,7 +53,7 @@ https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
 #include "styles/style_info.h"
 #include "styles/style_dialogs.h"
 #include "styles/style_menu_icons.h"
-#include "fa/utils/telegram_helpers.h"
+#include "dh/utils/telegram_helpers.h"
 
 namespace Info::Profile {
 namespace {
@@ -619,9 +619,9 @@ Cover::Cover(
 			this,
 			st::infoPeerBadge,
 			&peer->session(),
-			FAgramRelatedValue(getBareID(peer)) | rpl::map([](bool related) {
+			DHgramRelatedValue(getBareID(peer)) | rpl::map([](bool related) {
 				return Badge::Content{
-					related ? BadgeType::FAgram : BadgeType::None,
+					related ? BadgeType::DHgram : BadgeType::None,
 				};
 			}),
 			_emojiStatusPanel.get(),

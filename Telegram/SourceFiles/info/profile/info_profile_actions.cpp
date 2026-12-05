@@ -1,16 +1,16 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "info/profile/info_profile_actions.h"
 
-#include "fa/settings/fa_settings.h"
-#include "fa/utils/fa_profile_values.h"
-#include "fa/utils/telegram_helpers.h"
-#include "fa/lang/fa_lang.h"
+#include "dh/settings/dh_settings.h"
+#include "dh/utils/dh_profile_values.h"
+#include "dh/utils/telegram_helpers.h"
+#include "dh/lang/dh_lang.h"
 
 #include "api/api_blocked_peers.h"
 #include "api/api_chat_participants.h"
@@ -1520,8 +1520,8 @@ object_ptr<Ui::RpWidget> DetailsFiller::setupInfo() {
 			).text->setLinksTrusted();
 		}
 
-		bool show_peer_id = FASettings::JsonSettings::GetBool("show_peer_id");
-		bool show_dc_id = FASettings::JsonSettings::GetBool("show_dc_id");
+		bool show_peer_id = DHSettings::JsonSettings::GetBool(u"show_peer_id"_q);
+		bool show_dc_id = DHSettings::JsonSettings::GetBool(u"show_dc_id"_q);
         if (show_peer_id) {
 			const auto dataCenter = getPeerDC(_peer);
 			const auto idLabel = !show_dc_id ? QString("ID") : dataCenter;
@@ -1534,24 +1534,24 @@ object_ptr<Ui::RpWidget> DetailsFiller::setupInfo() {
             auto idInfo = addInfoOneLine(
                     rpl::single(idLabel),
                     std::move(idDrawableText),
-                    FAlang::Translate(QString("fa_copy_id"))
+                    DHlang::Translate(QString("dh_copy_id"))
             );
             idInfo.text->setClickHandlerFilter([=](auto &&...) {
                 const auto idText = IDString(user);
                 if (!idText.isEmpty()) {
                     QGuiApplication::clipboard()->setText(idText);
-                    controller->showToast(FAlang::Translate(QString("fa_id_copied")));
+                    controller->showToast(DHlang::Translate(QString("dh_id_copied")));
                 }
                 return false;
             });
         }
 
-		bool show_registration_date = FASettings::JsonSettings::GetBool("show_registration_date");
+		bool show_registration_date = DHSettings::JsonSettings::GetBool(u"show_registration_date"_q);
 		if (show_registration_date) {
 			auto idInfo = addInfoOneLine(
-                    FAlang::RplTranslate(QString("fa_registration_date")),
+                    DHlang::RplTranslate(QString("dh_registration_date")),
                     std::move(RegistrationValue(user)),
-                    FAlang::Translate(QString("fa_copy_registration_date"))
+                    DHlang::Translate(QString("dh_copy_registration_date"))
             );
 		}
 
@@ -1632,8 +1632,8 @@ object_ptr<Ui::RpWidget> DetailsFiller::setupInfo() {
 			addTranslateToMenu(about.text, AboutWithAdvancedValue(_peer));
 		}
 
-		bool show_peer_id = FASettings::JsonSettings::GetBool("show_peer_id");
-		bool show_dc_id = FASettings::JsonSettings::GetBool("show_dc_id");
+		bool show_peer_id = DHSettings::JsonSettings::GetBool(u"show_peer_id"_q);
+		bool show_dc_id = DHSettings::JsonSettings::GetBool(u"show_dc_id"_q);
         if (show_peer_id) {
 			const auto dataCenter = getPeerDC(_peer);
 			const auto idLabel = !show_dc_id ? QString("ID") : dataCenter;
@@ -1645,13 +1645,13 @@ object_ptr<Ui::RpWidget> DetailsFiller::setupInfo() {
             auto idInfo = addInfoOneLine(
                     idLabel,
                     std::move(idDrawableText),
-                    FAlang::Translate(QString("fa_copy_id"))
+                    DHlang::Translate(QString("dh_copy_id"))
             );
             idInfo.text->setClickHandlerFilter([=](auto &&...) {
-                const auto idText = IDString(user);
+                const auto idText = IDString(_peer);
                 if (!idText.isEmpty()) {
                     QGuiApplication::clipboard()->setText(idText);
-                    controller->showToast(FAlang::Translate(QString("fa_id_copied")));
+                    controller->showToast(DHlang::Translate(QString("dh_id_copied")));
                 }
                 return false;
             });

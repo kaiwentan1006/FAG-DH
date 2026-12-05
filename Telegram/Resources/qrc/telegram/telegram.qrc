@@ -54,20 +54,20 @@
   </qresource>
   <qresource prefix="/misc">
     <file alias="default_shortcuts-custom.json">../../default_shortcuts-custom.json</file>
-    <file alias="org.fagram.desktop">../../../../lib/xdg/org.fagram.desktop</file>
+    <file alias="org.dhgram.desktop">../../../../lib/xdg/org.dhgram.desktop</file>
   </qresource>
-  <qresource prefix="/fa_lang">
-    <file alias="en.json">../../langs/fa/en.json</file>
-    <file alias="es.json">../../langs/fa/es.json</file>
-    <file alias="de.json">../../langs/fa/de.json</file>
-    <file alias="fr.json">../../langs/fa/fr.json</file>
-    <file alias="it.json">../../langs/fa/it.json</file>
-    <file alias="kk.json">../../langs/fa/kk.json</file>
-    <file alias="pl.json">../../langs/fa/pl.json</file>
-    <file alias="uz.json">../../langs/fa/uz.json</file>
-    <file alias="uk.json">../../langs/fa/uk.json</file>
-    <file alias="ru.json">../../langs/fa/ru.json</file>
-    <file alias="ja.json">../../langs/fa/ja.json</file>
-    <file alias="hu.json">../../langs/fa/hu.json</file>
+  <qresource prefix="/dh_lang">
+    <file alias="en.json">../../langs/dh/en.json</file>
+    <file alias="es.json">../../langs/dh/es.json</file>
+    <file alias="de.json">../../langs/dh/de.json</file>
+    <file alias="fr.json">../../langs/dh/fr.json</file>
+    <file alias="it.json">../../langs/dh/it.json</file>
+    <file alias="kk.json">../../langs/dh/kk.json</file>
+    <file alias="pl.json">../../langs/dh/pl.json</file>
+    <file alias="uz.json">../../langs/dh/uz.json</file>
+    <file alias="uk.json">../../langs/dh/uk.json</file>
+    <file alias="ru.json">../../langs/dh/ru.json</file>
+    <file alias="ja.json">../../langs/dh/ja.json</file>
+    <file alias="hu.json">../../langs/dh/hu.json</file>
   </qresource>
 </RCC>

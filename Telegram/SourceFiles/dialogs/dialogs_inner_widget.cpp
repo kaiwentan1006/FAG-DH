@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "dialogs/dialogs_inner_widget.h"
 
-#include "fa/settings/fa_settings.h"
+#include "dh/settings/dh_settings.h"
 
 #include "dialogs/dialogs_three_state_icon.h"
 #include "dialogs/ui/chat_search_empty.h"
@@ -1379,7 +1379,7 @@ void InnerWidget::fillRightButton(
 }
 
 [[nodiscard]] RightButton *InnerWidget::maybeCacheRightButton(Row *row) {
-	bool hide_open_webapp_button_chatlist = FASettings::JsonSettings::GetBool("hide_open_webapp_button_chatlist");
+	bool hide_open_webapp_button_chatlist = DHSettings::JsonSettings::GetBool(u"hide_open_webapp_button_chatlist"_q);
 	if (!hide_open_webapp_button_chatlist) {
 		if (const auto user = MaybeBotWithApp(row)) {
 			const auto it = _rightButtons.find(user->id);

@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "dialogs/ui/dialogs_video_userpic.h"
 
-#include "fa/settings/fa_settings.h"
+#include "dh/settings/dh_settings.h"
 
 #include "core/file_location.h"
 #include "data/data_peer.h"
@@ -93,7 +93,7 @@ if (_video && _video->ready()) {
 
 		const auto now = paused ? crl::time(0) : crl::now();
 
-		bool use_default_rounding = FASettings::JsonSettings::GetBool("use_default_rounding");
+		bool use_default_rounding = DHSettings::JsonSettings::GetBool(u"use_default_rounding"_q);
 
 		if (use_default_rounding) {
 			p.drawImage(x, y, _video->current(request(size), now));
@@ -102,7 +102,7 @@ if (_video && _video->ready()) {
 			p.save();
 			QPainterPath clipPath;
 			QImage frame = _video->current(request(size), now);
-			auto radius = frame.height() * FASettings::JsonSettings::GetInt("roundness") / 100.;
+			auto radius = frame.height() * DHSettings::JsonSettings::GetInt(u"roundness"_q) / 100.;
 			clipPath.addRoundedRect(
 				QRect(x, y, frame.width(), frame.height()),
 				radius, radius);

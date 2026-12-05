@@ -1,15 +1,15 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "window/window_session_controller.h"
 
-#include "fa/settings/fa_settings.h"
-#include "fa/data/fa_local_store.h"
-#include "fa/ui/fa_media_blur.h"
+#include "dh/settings/dh_settings.h"
+#include "dh/data/dh_local_store.h"
+#include "dh/ui/dh_media_blur.h"
 
 #include "api/api_text_entities.h"
 #include "boxes/add_contact_box.h"
@@ -1773,7 +1773,7 @@ void SessionController::setupShortcuts() {
 		}
 
 		request->check(C::ToggleMediaBlur) && request->handle([=] {
-			const auto id = FAMediaBlur::HoveredMediaItem(&session());
+			const auto id = DHMediaBlur::HoveredMediaItem(&session());
 			if (!id) {
 				return false;
 			}
@@ -1831,7 +1831,7 @@ void SessionController::activateFirstChatsFilter() {
 	}
 	_filtersActivated = true;
 
-	bool hide_all_chats_folder = FASettings::JsonSettings::GetBool("hide_all_chats_folder");
+	bool hide_all_chats_folder = DHSettings::JsonSettings::GetBool(u"hide_all_chats_folder"_q);
 	if (!hide_all_chats_folder)
 	{
 		setActiveChatsFilter(session().data().chatsFilters().defaultId());

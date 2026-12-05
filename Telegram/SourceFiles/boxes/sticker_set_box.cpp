@@ -1,13 +1,14 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "boxes/sticker_set_box.h"
 
-#include "fa/lang/fa_lang.h"
+#include "dh/lang/dh_lang.h"
+#include "dh/utils/telegram_helpers.h"
 
 #include "api/api_common.h"
 #include "api/api_toggling_media.h"
@@ -735,17 +736,11 @@ void StickerSetBox::updateButtons() {
 					: tr::lng_stickers_copied(tr::now));
 		};
 		const auto pack_owner = [=] {
-            auto ownerId = _inner->setId() >> 32;
-            if (_inner->setId() >> 24 & 0xff) { 
-                ownerId += 0x100000000;
-            }
-
-            QGuiApplication::clipboard()->setText(
-            QString::number(ownerId) 
-            );
-
-            showToast(u"ID copied."_q);;
-        };
+			// Same rule as the pack author in Message details.
+			const auto ownerId = getUserIdFromPackId(_inner->setId());
+			QGuiApplication::clipboard()->setText(QString::number(ownerId));
+			showToast(DHlang::Translate(u"dh_id_copied"_q));
+		};
 
 		const auto fillSetCreatorMenu = [&] {
 			using Filler = Fn<void(not_null<Ui::PopupMenu*>)>;
@@ -823,7 +818,7 @@ void StickerSetBox::updateButtons() {
 						[=] { share(); closeBox(); },
 						&st::menuIconShare);
 					(*menu)->addAction(
-						FAlang::Translate(QString("fa_pack_owner")),
+						DHlang::Translate(QString("dh_pack_owner")),
 						[=] { pack_owner(); closeBox(); },
 						&st::menuIconProfile);
 					(*menu)->popup(QCursor::pos());
@@ -878,7 +873,7 @@ void StickerSetBox::updateButtons() {
 							archive,
 							&st::menuIconArchive);
 						(*menu)->addAction(
-							FAlang::Translate(QString("fa_pack_owner")),
+							DHlang::Translate(QString("dh_pack_owner")),
 							[=] { pack_owner(); closeBox(); },
 							&st::menuIconProfile);
 					}

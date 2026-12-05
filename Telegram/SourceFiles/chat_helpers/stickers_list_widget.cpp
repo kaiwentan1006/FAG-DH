@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "chat_helpers/stickers_list_widget.h"
 
-#include "fa/settings/fa_settings.h"
+#include "dh/settings/dh_settings.h"
 
 #include "base/timer_rpl.h"
 #include "core/application.h"
@@ -2294,7 +2294,7 @@ auto StickersListWidget::collectRecentStickers() -> std::vector<Sticker> {
 	_custom.reserve(cloudCount + recent.size() + customCount);
 
 	auto add = [&](not_null<DocumentData*> document, bool custom) {
-		int recent_stickers_limit = FASettings::JsonSettings::GetInt("recent_stickers_limit");
+		int recent_stickers_limit = DHSettings::JsonSettings::GetInt(u"recent_stickers_limit"_q);
 		if (result.size() >= recent_stickers_limit) {
 			return;
 		}

@@ -1,8 +1,8 @@
-# This file is part of FAgram Desktop,
+# This file is part of DHgram Desktop,
 # the unofficial Telegram client based on tgd.
 
 # For license and copyright information please follow this link:
-# https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+# https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 
 add_library(td_mtproto OBJECT)
 init_non_host_target(td_mtproto)
