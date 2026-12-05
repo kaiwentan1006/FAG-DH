@@ -11,6 +11,7 @@ https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 #include "base/qt/qt_key_modifiers.h"
 #include "platform/platform_notifications_manager.h"
 #include "window/notifications_manager_default.h"
+#include "dh/data/dh_local_store.h"
 #include "dh/utils/dh_capture_protection.h"
 #include "media/audio/media_audio_track.h"
 #include "media/audio/media_audio.h"
@@ -374,7 +375,8 @@ void System::schedule(Data::ItemNotification notification) {
 	const auto type = notification.type;
 	const auto thread = item->notificationThread();
 	const auto skip = skipNotification(notification);
-	if (skip.value == SkipState::Skip) {
+	// Locally hidden messages and senders don't notify either.
+	if (skip.value == SkipState::Skip || DHData::IsHiddenLocally(item)) {
 		thread->popNotification(notification);
 		return;
 	}

@@ -93,7 +93,7 @@ if (_video && _video->ready()) {
 
 		const auto now = paused ? crl::time(0) : crl::now();
 
-		bool use_default_rounding = DHSettings::JsonSettings::GetBool("use_default_rounding");
+		bool use_default_rounding = DHSettings::JsonSettings::GetBool(u"use_default_rounding"_q);
 
 		if (use_default_rounding) {
 			p.drawImage(x, y, _video->current(request(size), now));
@@ -102,7 +102,7 @@ if (_video && _video->ready()) {
 			p.save();
 			QPainterPath clipPath;
 			QImage frame = _video->current(request(size), now);
-			auto radius = frame.height() * DHSettings::JsonSettings::GetInt("roundness") / 100.;
+			auto radius = frame.height() * DHSettings::JsonSettings::GetInt(u"roundness"_q) / 100.;
 			clipPath.addRoundedRect(
 				QRect(x, y, frame.width(), frame.height()),
 				radius, radius);

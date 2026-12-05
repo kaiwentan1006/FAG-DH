@@ -37,8 +37,14 @@ void AddJsonSlider(
 	Fn<void(int)> changed = nullptr);
 
 struct KeySequenceDescriptor {
-	Fn<bool(const QString&)> valid;
-	Fn<QString(const QString&)> readable;
+	// Whether the typed text can be saved at all.
+	Fn<bool(const QString &sequence)> valid;
+	// Text of the row for the option's current value.
+	Fn<QString(const QString &option)> label;
+	// After saving: why the new value doesn't work, empty if it does.
+	Fn<QString(const QString &option)> problem;
+	// Refreshes of the row besides changes of the option itself.
+	Fn<rpl::producer<>()> labelChanges;
 	QString aboutLangKey;
 };
 

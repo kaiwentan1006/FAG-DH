@@ -418,7 +418,7 @@ void BottomInfo::layoutDateText() {
 	const auto prefix = !author.isEmpty() ? u", "_q : QString();
 	const auto date = edited + QLocale().toString(
 		_data.date.time(),
-		DHSettings::JsonSettings::GetBool("seconds_message") ? QLocale::LongFormat : QLocale::ShortFormat);
+		DHSettings::JsonSettings::GetBool(u"seconds_message"_q) ? QLocale::LongFormat : QLocale::ShortFormat);
 	const auto afterAuthor = prefix + date;
 	const auto afterAuthorWidth = st::msgDateFont->width(afterAuthor);
 	const auto authorWidth = st::msgDateFont->width(author);

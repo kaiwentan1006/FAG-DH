@@ -1379,7 +1379,7 @@ void InnerWidget::fillRightButton(
 }
 
 [[nodiscard]] RightButton *InnerWidget::maybeCacheRightButton(Row *row) {
-	bool hide_open_webapp_button_chatlist = DHSettings::JsonSettings::GetBool("hide_open_webapp_button_chatlist");
+	bool hide_open_webapp_button_chatlist = DHSettings::JsonSettings::GetBool(u"hide_open_webapp_button_chatlist"_q);
 	if (!hide_open_webapp_button_chatlist) {
 		if (const auto user = MaybeBotWithApp(row)) {
 			const auto it = _rightButtons.find(user->id);

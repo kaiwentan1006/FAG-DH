@@ -283,7 +283,7 @@ rpl::producer<> Session::downloaderTaskFinished() const {
 }
 
 bool Session::premium() const {
-	bool local_premium = DHSettings::JsonSettings::GetBool("local_premium");
+	bool local_premium = DHSettings::JsonSettings::GetBool(u"local_premium"_q);
 	if (local_premium) {
 		return true;
 	}

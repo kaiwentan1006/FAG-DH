@@ -482,7 +482,7 @@ auto ChatThemeValueFromPeer(
 		peer
 	) | rpl::map([=](ResolvedTheme resolved)
 	-> rpl::producer<std::shared_ptr<Ui::ChatTheme>> {
-		bool disable_custom_chat_background = DHSettings::JsonSettings::GetBool("disable_custom_chat_background");
+		bool disable_custom_chat_background = DHSettings::JsonSettings::GetBool(u"disable_custom_chat_background"_q);
 		if (disable_custom_chat_background && resolved.paper && resolved.paper->media) {
 			resolved.paper = std::nullopt;
 		}
@@ -491,10 +491,8 @@ auto ChatThemeValueFromPeer(
 		}
 		const auto theme = resolved.theme.value_or(Data::CloudTheme());
 		auto paper = Data::WallPaper(0);
-		if (!disable_custom_chat_background) {
-			auto paper = resolved.paper
-				? resolved.paper->paper
-				: Data::WallPaper(0);
+		if (!disable_custom_chat_background && resolved.paper) {
+			paper = resolved.paper->paper;
 		}
 		const auto type = resolved.dark
 			? Data::CloudThemeType::Dark

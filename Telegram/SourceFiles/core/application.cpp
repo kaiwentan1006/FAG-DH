@@ -10,6 +10,7 @@ https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 #include "dh/lang/dh_lang.h"
 #include "dh/utils/dh_capture_protection.h"
 #include "dh/utils/dh_global_hotkeys.h"
+#include "dh/utils/dh_privacy.h"
 #include "dh/ui/dh_autoscroll.h"
 
 #include "data/data_abstract_structure.h"
@@ -217,6 +218,9 @@ void Application::closeAdditionalWindows() {
 }
 
 Application::~Application() {
+	// Release the system wide shortcuts before the windows go away.
+	DHGlobalHotkeys::Finish();
+
 	if (_saveSettingsTimer && _saveSettingsTimer->isActive()) {
 		Local::writeSettings();
 	}
@@ -276,6 +280,7 @@ void Application::run() {
 	DHCaptureProtection::Start();
 	DHGlobalHotkeys::Start();
 	DHAutoscroll::Start();
+	DHPrivacy::Start();
 
 	style::SetCustomFont(settings().customFontFamily());
 	style::internal::StartFonts();
@@ -856,6 +861,7 @@ void Application::startEmojiImageLoader() {
 
 void Application::setScreenIsLocked(bool locked) {
 	_screenIsLocked = locked;
+	DHPrivacy::SystemLockChanged(locked);
 }
 
 bool Application::screenIsLocked() const {

@@ -403,7 +403,7 @@ rpl::producer<bool> PeerPremiumValue(not_null<PeerData*> peer) {
 }
 
 rpl::producer<bool> AmPremiumValue(not_null<Main::Session*> session) {
-	bool local_premium = DHSettings::JsonSettings::GetBool("local_premium");
+	bool local_premium = DHSettings::JsonSettings::GetBool(u"local_premium"_q);
 	if (local_premium) {
 		return rpl::single(true);
 	}

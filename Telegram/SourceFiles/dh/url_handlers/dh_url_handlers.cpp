@@ -83,10 +83,12 @@ bool ResolveUser(
 		match->captured(1),
 		qthelp::UrlParamNameTransform::ToLower);
 	const auto userId = params.value(qsl("id")).toLongLong();
-	if (!userId) {
+	if (userId <= 0) {
 		return false;
 	}
-	const auto peer = controller->session().data().peerLoaded(static_cast<PeerId>(userId));
+	// A user link opens only users, never a chat with the same bare id.
+	const auto peer = controller->session().data().peerLoaded(
+		peerFromUser(UserId(BareId(userId))));
 	if (peer != nullptr) {
 		controller->showPeerInfo(peer);
 		return true;

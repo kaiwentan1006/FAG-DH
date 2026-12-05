@@ -125,6 +125,9 @@ struct IntRange {
 // Allowed bounds of an integer setting, std::nullopt if unbounded.
 [[nodiscard]] std::optional<IntRange> IntSettingRange(const QString &key);
 
+// Thread-safe, the logs read it from any thread.
+[[nodiscard]] bool DebugLogsEnabled();
+
 // Corner radius as a fraction of the userpic size,
 // or std::nullopt when the upstream userpic shapes should be used.
 [[nodiscard]] std::optional<float64> UserpicRoundness();

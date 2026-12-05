@@ -14,7 +14,10 @@ https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 #include "data/data_document.h"
 #include "data/data_file_click_handler.h"
 #include "data/data_media_types.h"
+#include "data/data_game.h"
 #include "data/data_session.h"
+#include "data/data_stories.h"
+#include "data/data_story.h"
 #include "data/data_web_page.h"
 #include "history/history.h"
 #include "history/history_item.h"
@@ -53,22 +56,43 @@ namespace {
 	return std::nullopt;
 }
 
+[[nodiscard]] std::optional<Kind> VisualKind(
+		PhotoData *photo,
+		DocumentData *document) {
+	if (document) {
+		return DocumentKind(document);
+	} else if (photo) {
+		return Kind::Photo;
+	}
+	return std::nullopt;
+}
+
+// The same classification as the views use, so whatever is shown
+// blurred can also be unblurred from the menu and with Alt+K.
+// To blur a new kind of message media, teach this function about it.
 [[nodiscard]] std::optional<Kind> ItemKind(
 		not_null<const HistoryItem*> item) {
 	const auto media = item->media();
 	if (!media) {
 		return std::nullopt;
 	} else if (const auto webpage = media->webpage()) {
-		if (webpage->document) {
-			return DocumentKind(webpage->document);
-		} else if (webpage->photo) {
-			return Kind::Photo;
+		return VisualKind(webpage->photo, webpage->document);
+	} else if (const auto kind = VisualKind(media->photo(), media->document())) {
+		return kind;
+	} else if (const auto game = media->game()) {
+		return VisualKind(game->photo, game->document);
+	} else if (const auto invoice = media->invoice()) {
+		// Paid media shows its first part, other invoices their photo.
+		if (!invoice->extendedMedia.empty()) {
+			const auto &first = invoice->extendedMedia.front();
+			return VisualKind(first->photo(), first->document());
 		}
-		return std::nullopt;
-	} else if (media->photo()) {
-		return Kind::Photo;
-	} else if (const auto document = media->document()) {
-		return DocumentKind(document);
+		return VisualKind(invoice->photo, nullptr);
+	} else if (const auto storyId = media->storyId()) {
+		const auto story = item->history()->owner().stories().lookup(storyId);
+		return story
+			? VisualKind((*story)->photo(), (*story)->document())
+			: std::nullopt;
 	}
 	return std::nullopt;
 }
@@ -95,20 +119,24 @@ std::optional<Kind> KindOf(not_null<const HistoryView::Media*> media) {
 	} else if (dynamic_cast<const HistoryView::Gif*>(raw)) {
 		return Kind::Video;
 	} else if (dynamic_cast<const HistoryView::Document*>(raw)) {
+		// A video sent as a file is still a video.
 		const auto document = media->getDocument();
-		if (document && document->hasThumbnail()) {
-			return Kind::File;
-		}
+		return document ? DocumentKind(document) : std::nullopt;
 	}
 	return std::nullopt;
 }
 
 bool IsBlurred(Kind kind, not_null<const HistoryItem*> item) {
-	const auto byDefault = DHSettings::JsonSettings::GetBool(
-		SettingKey(kind));
-	const auto toggled = item->history()->session().faLocalStore(
-	).isMediaBlurToggled(item->fullId());
-	return (byDefault != toggled);
+	const auto chosen = item->history()->session().faLocalStore(
+	).mediaBlurOverride(item->fullId());
+	return chosen
+		? *chosen
+		: DHSettings::JsonSettings::GetBool(SettingKey(kind));
+}
+
+bool IsBlurredByDefault(not_null<const HistoryItem*> item) {
+	const auto kind = ItemKind(item);
+	return kind && DHSettings::JsonSettings::GetBool(SettingKey(*kind));
 }
 
 bool IsBlurred(
@@ -137,11 +165,12 @@ std::optional<FullMsgId> HoveredMediaItem(
 			}
 		}
 	}
+	// Not Element::Moused(): it stays set after the cursor leaves
+	// the messages, Alt+K would toggle a message nobody points at.
 	using HistoryView::Element;
 	const auto views = {
 		Element::HoveredLink(),
 		Element::Hovered(),
-		Element::Moused(),
 	};
 	for (const auto view : views) {
 		if (view

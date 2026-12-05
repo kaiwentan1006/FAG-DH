@@ -314,7 +314,7 @@ Session::Session(not_null<Main::Session*> session)
 			}
 		}, _lifetime);
 
-		bool hide_stories = DHSettings::JsonSettings::GetBool("hide_stories");
+		bool hide_stories = DHSettings::JsonSettings::GetBool(u"hide_stories"_q);
 		if (!hide_stories) {
 			_stories->loadMore(Data::StorySourcesList::NotHidden);
 		}

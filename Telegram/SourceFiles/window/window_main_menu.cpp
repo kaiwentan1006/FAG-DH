@@ -422,7 +422,7 @@ MainMenu::MainMenu(
 
 	initResetScaleButton();
 
-	if ((CanCheckSpecialEvent() && CheckSpecialEvent()) || DHSettings::JsonSettings::GetBool("force_snow")) {
+	if ((CanCheckSpecialEvent() && CheckSpecialEvent()) || DHSettings::JsonSettings::GetBool(u"force_snow"_q)) {
 		const auto snowLifetime = lifetime().make_state<rpl::lifetime>();
 		const auto rebuild = [=] {
 			const auto snowRaw = Ui::CreateChild<Ui::RpWidget>(this);

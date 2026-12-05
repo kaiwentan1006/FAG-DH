@@ -168,7 +168,7 @@ void FiltersMenu::scrollToButton(not_null<Ui::RpWidget*> widget) {
 }
 
 void FiltersMenu::refresh() {
-	bool hide_all_chats_folder = DHSettings::JsonSettings::GetBool("hide_all_chats_folder");
+	bool hide_all_chats_folder = DHSettings::JsonSettings::GetBool(u"hide_all_chats_folder"_q);
 
 	const auto filters = &_session->session().data().chatsFilters();
 	if (!filters->has() || _ignoreRefresh) {
@@ -436,7 +436,7 @@ void FiltersMenu::applyReorder(
 		return;
 	}
 
-	bool hide_all_chats_folder = DHSettings::JsonSettings::GetBool("hide_all_chats_folder");
+	bool hide_all_chats_folder = DHSettings::JsonSettings::GetBool(u"hide_all_chats_folder"_q);
 
 	const auto filters = &_session->session().data().chatsFilters();
 	const auto &list = filters->list();

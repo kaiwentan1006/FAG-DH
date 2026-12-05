@@ -535,29 +535,18 @@ void Row::PaintCornerBadgeFrame(
 		? st::dialogsOnlineBadgeFgActive
 		: st::dialogsOnlineBadgeFg);
 
-	bool use_default_rounding = DHSettings::JsonSettings::GetBool("use_default_rounding");
-
-	if (use_default_rounding) {
-		q.drawEllipse(QRectF(
-			photoSize - skip.x() - size,
-			photoSize - skip.y() - size,
-			size,
-			size
-		).marginsRemoved({ shrink, shrink, shrink, shrink }));
-	}
-	else {
-		QRectF badgeRect = QRectF(
-					photoSize - skip.x() - size,
-					photoSize - skip.y() - size,
-					size,
-					size
-				).marginsRemoved({ shrink, shrink, shrink, shrink });
-		auto radius = size * DHSettings::JsonSettings::GetInt("roundness") / 100;
-		auto isVideoCallOrOnline = (peer->isChannel() && Data::ChannelHasActiveCall(peer->asChannel())) || online;
-
-		if (!isVideoCallOrOnline || (isVideoCallOrOnline)) {
-			q.drawRoundedRect(badgeRect, radius, radius);
-		} else { q.drawEllipse(badgeRect); }
+	const auto badgeRect = QRectF(
+		photoSize - skip.x() - size,
+		photoSize - skip.y() - size,
+		size,
+		size
+	).marginsRemoved({ shrink, shrink, shrink, shrink });
+	// The badge follows the userpic shape: custom radius or a circle.
+	if (const auto roundness = DHSettings::JsonSettings::UserpicRoundness()) {
+		const auto radius = size * *roundness;
+		q.drawRoundedRect(badgeRect, radius, radius);
+	} else {
+		q.drawEllipse(badgeRect);
 	}
 }
 

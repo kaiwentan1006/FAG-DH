@@ -18,7 +18,7 @@ void PaintOutlineSegments(
 		float64 fromFullProgress) {
 	Expects(!segments.empty());
 
-	bool use_default_rounding = DHSettings::JsonSettings::GetBool("use_default_rounding");
+	bool use_default_rounding = DHSettings::JsonSettings::GetBool(u"use_default_rounding"_q);
 
 	p.setBrush(Qt::NoBrush);
 	const auto count = std::min(int(segments.size()), kOutlineSegmentsMax);
@@ -26,8 +26,8 @@ void PaintOutlineSegments(
 		p.setPen(QPen(segments.front().brush, segments.front().width));
 		p.drawRoundedRect(
 			ellipse, 
-			ellipse.height() * DHSettings::JsonSettings::GetInt("roundness") * 0.0102, 
-			ellipse.width() * DHSettings::JsonSettings::GetInt("roundness") * 0.0102);
+			ellipse.height() * DHSettings::JsonSettings::GetInt(u"roundness"_q) * 0.0102, 
+			ellipse.width() * DHSettings::JsonSettings::GetInt(u"roundness"_q) * 0.0102);
 		return;
 	}
 	const auto small = 160;

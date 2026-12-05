@@ -1,0 +1,52 @@
+diff --git a/webview/platform/win/webview_windows_edge_chromium.cpp b/webview/platform/win/webview_windows_edge_chromium.cpp
+index 832ff00..b80192b 100644
+--- a/webview/platform/win/webview_windows_edge_chromium.cpp
++++ b/webview/platform/win/webview_windows_edge_chromium.cpp
+@@ -310,6 +310,15 @@ HRESULT STDMETHODCALLTYPE Handler::Invoke(
+ 	settings->put_AreDevToolsEnabled(_debug);
+ 	settings->put_AreDefaultScriptDialogsEnabled(FALSE);
+ 	settings->put_IsStatusBarEnabled(FALSE);
++	// DHgram: no print, save page, find or reload shortcuts,
++	// no autofill and password popups, nothing saved from the forms.
++	if (const auto settings3 = settings.try_as<ICoreWebView2Settings3>()) {
++		settings3->put_AreBrowserAcceleratorKeysEnabled(_debug);
++	}
++	if (const auto settings4 = settings.try_as<ICoreWebView2Settings4>()) {
++		settings4->put_IsGeneralAutofillEnabled(FALSE);
++		settings4->put_IsPasswordAutosaveEnabled(FALSE);
++	}
+ 
+ 	setOpaqueBg(_opaqueBg);
+ 
+@@ -334,11 +343,13 @@ HRESULT STDMETHODCALLTYPE Handler::Invoke(
+ 		ICoreWebView2PermissionRequestedEventArgs *args) {
+ 	auto kind = COREWEBVIEW2_PERMISSION_KIND{};
+ 	const auto result = args->get_PermissionKind(&kind);
+-	if (result == S_OK) {
+-		if (kind == COREWEBVIEW2_PERMISSION_KIND_CLIPBOARD_READ) {
+-			args->put_State(COREWEBVIEW2_PERMISSION_STATE_ALLOW);
+-		}
+-	}
++	// DHgram: pages get no clipboard, camera, microphone, location,
++	// notifications, sensors, files, fonts, MIDI or window management.
++	// Mini apps read the clipboard through the Telegram bridge,
++	// only after a user action.
++	Q_UNUSED(result);
++	Q_UNUSED(kind);
++	args->put_State(COREWEBVIEW2_PERMISSION_STATE_DENY);
+ 	return S_OK;
+ }
+ 
+@@ -718,8 +729,11 @@ void Instance::start(Config &&config) {
+ 	auto options = winrt::com_ptr<ICoreWebView2EnvironmentOptions>(
+ 		Microsoft::WRL::Make<CoreWebView2EnvironmentOptions>().Detach(),
+ 		winrt::take_ownership_from_abi);
++	// DHgram: other programs can't read the page text through
++	// UI Automation, the same as the app windows with capture protection.
+ 	options->put_AdditionalBrowserArguments(
+-		L"--disable-features=ElasticOverscroll");
++		L"--disable-features=ElasticOverscroll"
++		L" --disable-renderer-accessibility");
+ 
+ 	auto handler = (Handler*)nullptr;
+ 	const auto ready = [=] {

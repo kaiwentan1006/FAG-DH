@@ -502,7 +502,7 @@ void TopBar::updateControlsVisibility(anim::type animated) {
 }
 
 void TopBar::setStories(rpl::producer<Dialogs::Stories::Content> content) {
-	bool hide_stories = DHSettings::JsonSettings::GetBool("hide_stories");
+	bool hide_stories = DHSettings::JsonSettings::GetBool(u"hide_stories"_q);
 	if (hide_stories) {
 		return;
 	}

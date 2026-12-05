@@ -569,8 +569,10 @@ OverlayWidget::OverlayWidget()
 				if (!_message || !_session) {
 					return false;
 				}
+				// Only the shown item, not the rest of its album.
 				_session->faLocalStore().toggleMediaBlur(
-					_message->fullId());
+					_message->fullId(),
+					false);
 				redisplayContent();
 				return true;
 			});

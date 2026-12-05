@@ -23,6 +23,9 @@ https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 #include <QtCore/QJsonObject>
 #include <QtCore/QJsonValue>
 #include <QtCore/QTimer>
+#include <QtCore/QSaveFile>
+
+#include <atomic>
 
 namespace DHSettings {
 namespace JsonSettings {
@@ -207,13 +210,46 @@ const std::map<QString, Definition, std::greater<QString>> DefinitionMap {
 		.type = SettingType::BoolSetting,
 		.defaultValue = true, }},
 
+	//   Personal privacy, see dh/utils/dh_privacy.cpp
+	{ "privacy_curtain", {
+		.type = SettingType::BoolSetting,
+		.defaultValue = false, }},
+	{ "lock_on_system_lock", {
+		.type = SettingType::BoolSetting,
+		.defaultValue = true, }},
+	{ "lock_on_minimize", {
+		.type = SettingType::BoolSetting,
+		.defaultValue = false, }},
+	{ "clipboard_private", {
+		.type = SettingType::BoolSetting,
+		.defaultValue = true, }},
+	{ "clipboard_clear_seconds", {
+		.type = SettingType::IntSetting,
+		.defaultValue = 0,
+		.range = IntRange{ 0, 300 }, }},
+	{ "panic_hotkey", {
+		.type = SettingType::QStringSetting,
+		.defaultValue = QString(), }},
+
+	//   Process hardening, applied at start, see dh_process_protection.cpp
+	{ "protect_process_memory", {
+		.type = SettingType::BoolSetting,
+		.defaultValue = true, }},
+	{ "block_untrusted_dlls", {
+		.type = SettingType::BoolSetting,
+		.defaultValue = true, }},
+	{ "block_legacy_hooks", {
+		.type = SettingType::BoolSetting,
+		.defaultValue = false, }},
+
 	//   Global shortcuts, QKeySequence portable text, empty turns off.
+	//   Off by default: a global shortcut takes its keys from every app.
 	{ "toggle_window_hotkey", {
 		.type = SettingType::QStringSetting,
-		.defaultValue = u"shift+space"_q, }},
+		.defaultValue = QString(), }},
 	{ "toggle_screen_capture_protection_hotkey", {
 		.type = SettingType::QStringSetting,
-		.defaultValue = u"shift+alt+0"_q, }},
+		.defaultValue = QString(), }},
 
 	//   Middle button autoscroll
 	{ "middle_click_autoscroll", {
@@ -293,15 +329,6 @@ bool DefaultFileIsValid() {
 	}
 
 	return true;
-}
-
-void WriteDefaultCustomFile() {
-	const auto path = CustomFilePath();
-	auto input = QFile(":/misc/default_FA-settings-custom.json");
-	auto output = QFile(path);
-	if (input.open(QIODevice::ReadOnly) && output.open(QIODevice::WriteOnly)) {
-		output.write(input.readAll());
-	}
 }
 
 QByteArray GenerateSettingsJson(bool areDefault = false) {
@@ -398,7 +425,7 @@ QByteArray GenerateSettingsJson(bool areDefault = false) {
 	}
 
 	if (areDefault) {
-		settings.insert(qsl("version"), QString::number(AppFAVersion));
+		settings.insert(qsl("version"), AppFAVersion);
 	}
 
 	auto document = QJsonDocument();
@@ -407,6 +434,9 @@ QByteArray GenerateSettingsJson(bool areDefault = false) {
 }
 
 std::unique_ptr<Manager> Data;
+
+// Mirror of "debug_logs" for the logs, which are written from any thread.
+std::atomic<bool> DebugLogsFlag = false;
 
 QVariantMap GetAllWithPending(const QString &key) {
 	return (Data) ? Data->getAllWithPending(key) : QVariantMap();
@@ -422,9 +452,7 @@ void Manager::load() {
 	if (!DefaultFileIsValid()) {
 		writeDefaultFile();
 	}
-	if (!readCustomFile()) {
-		WriteDefaultCustomFile();
-	}
+	readCustomFile();
 }
 
 void Manager::fill() {
@@ -469,6 +497,11 @@ void Manager::write(bool force) {
 }
 
 QVariant Manager::get(const QString &key, uint64 accountId, bool isTestAccount) {
+	if (!accountId) {
+		// Global settings are all filled in fill(): one lookup, no key building.
+		const auto i = _settingsHashMap.constFind(key);
+		return (i != _settingsHashMap.cend()) ? *i : getDefault(key);
+	}
 	const auto mapKey = MakeMapKey(key, accountId, isTestAccount);
 	auto result = _settingsHashMap.contains(mapKey)
 		? _settingsHashMap.value(mapKey)
@@ -576,6 +609,9 @@ rpl::producer<QString> Manager::eventsWithPending(const QString &key, uint64 acc
 
 void Manager::set(const QString &key, QVariant value, uint64 accountId, bool isTestAccount) {
 	const auto mapKey = MakeMapKey(key, accountId, isTestAccount);
+	if (!accountId && key == u"debug_logs"_q) {
+		DebugLogsFlag = value.toBool();
+	}
 	_settingsHashMap.insert(mapKey, value);
 	_eventStream.fire_copy(mapKey);
 }
@@ -614,9 +650,14 @@ bool Manager::readCustomFile() {
 		&error);
 	file.close();
 
-	if (error.error != QJsonParseError::NoError) {
-		return true;
-	} else if (!document.isObject()) {
+	if (error.error != QJsonParseError::NoError || !document.isObject()) {
+		// Keep the user's edits: the next write would replace them.
+		const auto backup = CustomFilePath() + u".broken"_q;
+		QFile::remove(backup);
+		QFile::copy(CustomFilePath(), backup);
+		LOG(("DH Settings: Could not parse '%1' (%2), "
+			"using defaults, a copy was saved to '%3'."
+			).arg(CustomFilePath(), error.errorString(), backup));
 		return true;
 	}
 	const auto settings = document.object();
@@ -754,7 +795,7 @@ bool Manager::readCustomFile() {
 }
 
 void Manager::writeDefaultFile() {
-	auto file = QFile(DefaultFilePath());
+	auto file = QSaveFile(DefaultFilePath());
 	if (!file.open(QIODevice::WriteOnly)) {
 		return;
 	}
@@ -766,10 +807,12 @@ void Manager::writeDefaultFile() {
 )HEADER";
 	file.write(defaultHeader);
 	file.write(GenerateSettingsJson(true));
+	file.commit();
 }
 
 void Manager::writeCurrentSettings() {
-	auto file = QFile(CustomFilePath());
+	// Written to a temporary file and renamed: a crash keeps the old file.
+	auto file = QSaveFile(CustomFilePath());
 	if (!file.open(QIODevice::WriteOnly)) {
 		return;
 	}
@@ -784,6 +827,9 @@ void Manager::writeCurrentSettings() {
 )HEADER";
 	file.write(customHeader);
 	file.write(GenerateSettingsJson());
+	if (!file.commit()) {
+		LOG(("DH Settings: Could not write '%1'.").arg(CustomFilePath()));
+	}
 }
 
 void Manager::writeTimeout() {
@@ -862,6 +908,10 @@ void ResetAfterRestart(const QString &key, uint64 accountId, bool isTestAccount)
 std::optional<IntRange> IntSettingRange(const QString &key) {
 	const auto i = DefinitionMap.find(key);
 	return (i != DefinitionMap.end()) ? i->second.range : std::nullopt;
+}
+
+bool DebugLogsEnabled() {
+	return DebugLogsFlag.load(std::memory_order_relaxed);
 }
 
 std::optional<float64> UserpicRoundness() {

@@ -2294,7 +2294,7 @@ auto StickersListWidget::collectRecentStickers() -> std::vector<Sticker> {
 	_custom.reserve(cloudCount + recent.size() + customCount);
 
 	auto add = [&](not_null<DocumentData*> document, bool custom) {
-		int recent_stickers_limit = DHSettings::JsonSettings::GetInt("recent_stickers_limit");
+		int recent_stickers_limit = DHSettings::JsonSettings::GetInt(u"recent_stickers_limit"_q);
 		if (result.size() >= recent_stickers_limit) {
 			return;
 		}

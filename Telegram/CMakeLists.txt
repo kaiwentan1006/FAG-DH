@@ -755,6 +755,10 @@ PRIVATE
     dh/utils/dh_capture_protection.h
     dh/utils/dh_global_hotkeys.cpp
     dh/utils/dh_global_hotkeys.h
+    dh/utils/dh_privacy.cpp
+    dh/utils/dh_privacy.h
+    dh/utils/dh_process_protection.cpp
+    dh/utils/dh_process_protection.h
     dh/utils/dh_profile_values.cpp
     dh/utils/dh_profile_values.h
     dh/settings_menu/dh_settings_menu.cpp

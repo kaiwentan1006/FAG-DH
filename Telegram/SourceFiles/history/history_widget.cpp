@@ -3356,7 +3356,7 @@ void HistoryWidget::updateControlsVisibility() {
 			toggleOne(_unblock);
 		};
 
-		bool discuss_button = DHSettings::JsonSettings::GetBool("show_discuss_button");
+		bool discuss_button = DHSettings::JsonSettings::GetBool(u"show_discuss_button"_q);
 		
 		if (isChoosingTheme()) {
 			_chooseTheme->show();
@@ -3387,13 +3387,11 @@ void HistoryWidget::updateControlsVisibility() {
 			toggle(_botStart);
 
 			const auto startToken = _peer->asUser()->botInfo->startToken;
-			bool showStartToken = DHSettings::JsonSettings::GetBool("show_start_token");
-			if (!startToken.isEmpty() && showStartToken) {
-    			const auto s = QString("START (%1)").arg(startToken);
-    			_botStart->setText(s);
-			} else {
-    			_botStart->setText(QString("START"));
-			}
+			bool showStartToken = DHSettings::JsonSettings::GetBool(u"show_start_token"_q);
+			const auto start = tr::lng_bot_start(tr::now).toUpper();
+			_botStart->setText((!startToken.isEmpty() && showStartToken)
+				? u"%1 (%2)"_q.arg(start, startToken)
+				: start);
 		}
 		_kbShown = false;
 		if (_autocomplete) {
@@ -6055,7 +6053,7 @@ void HistoryWidget::moveFieldControls() {
 		bottom - _botStart->height(),
 		width(),
 		_botStart->height());
-	bool discuss_button = DHSettings::JsonSettings::GetBool("show_discuss_button");
+	bool discuss_button = DHSettings::JsonSettings::GetBool(u"show_discuss_button"_q);
 	_botStart->setGeometry(fullWidthButtonRect);
 	_unblock->setGeometry(fullWidthButtonRect);
 	if (hasDiscussionGroup() && discuss_button) {

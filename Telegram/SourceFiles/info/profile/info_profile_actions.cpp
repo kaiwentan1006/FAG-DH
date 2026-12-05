@@ -1520,8 +1520,8 @@ object_ptr<Ui::RpWidget> DetailsFiller::setupInfo() {
 			).text->setLinksTrusted();
 		}
 
-		bool show_peer_id = DHSettings::JsonSettings::GetBool("show_peer_id");
-		bool show_dc_id = DHSettings::JsonSettings::GetBool("show_dc_id");
+		bool show_peer_id = DHSettings::JsonSettings::GetBool(u"show_peer_id"_q);
+		bool show_dc_id = DHSettings::JsonSettings::GetBool(u"show_dc_id"_q);
         if (show_peer_id) {
 			const auto dataCenter = getPeerDC(_peer);
 			const auto idLabel = !show_dc_id ? QString("ID") : dataCenter;
@@ -1546,7 +1546,7 @@ object_ptr<Ui::RpWidget> DetailsFiller::setupInfo() {
             });
         }
 
-		bool show_registration_date = DHSettings::JsonSettings::GetBool("show_registration_date");
+		bool show_registration_date = DHSettings::JsonSettings::GetBool(u"show_registration_date"_q);
 		if (show_registration_date) {
 			auto idInfo = addInfoOneLine(
                     DHlang::RplTranslate(QString("dh_registration_date")),
@@ -1632,8 +1632,8 @@ object_ptr<Ui::RpWidget> DetailsFiller::setupInfo() {
 			addTranslateToMenu(about.text, AboutWithAdvancedValue(_peer));
 		}
 
-		bool show_peer_id = DHSettings::JsonSettings::GetBool("show_peer_id");
-		bool show_dc_id = DHSettings::JsonSettings::GetBool("show_dc_id");
+		bool show_peer_id = DHSettings::JsonSettings::GetBool(u"show_peer_id"_q);
+		bool show_dc_id = DHSettings::JsonSettings::GetBool(u"show_dc_id"_q);
         if (show_peer_id) {
 			const auto dataCenter = getPeerDC(_peer);
 			const auto idLabel = !show_dc_id ? QString("ID") : dataCenter;
@@ -1648,7 +1648,7 @@ object_ptr<Ui::RpWidget> DetailsFiller::setupInfo() {
                     DHlang::Translate(QString("dh_copy_id"))
             );
             idInfo.text->setClickHandlerFilter([=](auto &&...) {
-                const auto idText = IDString(user);
+                const auto idText = IDString(_peer);
                 if (!idText.isEmpty()) {
                     QGuiApplication::clipboard()->setText(idText);
                     controller->showToast(DHlang::Translate(QString("dh_id_copied")));

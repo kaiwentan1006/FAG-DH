@@ -64,7 +64,7 @@ void initialize_dhgram_data();
 
 void markAsOnline(not_null<Main::Session*> session);
 
-int getMediaSizeBytes(not_null<HistoryItem*> message);
+int64 getMediaSizeBytes(not_null<HistoryItem*> message);
 void readMentions(base::weak_ptr<Data::Thread> weakThread);
 void readReactions(base::weak_ptr<Data::Thread> weakThread);
 

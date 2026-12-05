@@ -44,6 +44,9 @@ enum class Kind {
 	not_null<const HistoryItem*> item);
 
 [[nodiscard]] bool HasBlurrableMedia(not_null<const HistoryItem*> item);
+// What the settings of the media kind say, ignoring the user's choice
+// for this message.
+[[nodiscard]] bool IsBlurredByDefault(not_null<const HistoryItem*> item);
 [[nodiscard]] bool IsItemMediaBlurred(not_null<const HistoryItem*> item);
 
 // The message whose media is under the mouse cursor, preferring the exact

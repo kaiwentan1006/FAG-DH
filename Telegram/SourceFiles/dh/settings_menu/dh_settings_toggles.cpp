@@ -80,11 +80,24 @@ void AddJsonRestartToggle(
 	) | rpl::start_with_next([=](bool enabled) {
 		JsonSettings::Set(option, enabled);
 		JsonSettings::Write();
-		controller->show(Ui::MakeConfirmBox({
+		const auto restarting = std::make_shared<bool>(false);
+		auto box = Ui::MakeConfirmBox({
 			.text = DHlang::RplTranslate(u"dh_setting_need_restart"_q),
-			.confirmed = [=] { Core::Restart(); },
+			.confirmed = [=] {
+				*restarting = true;
+				Core::Restart();
+			},
 			.confirmText = DHlang::RplTranslate(u"dh_restart"_q),
-		}));
+		});
+		// Closed without restarting (Cancel, Esc, a click outside):
+		// the change is undone, the toggle follows the setting back.
+		box->boxClosing() | rpl::start_with_next([=] {
+			if (!*restarting) {
+				JsonSettings::Set(option, !enabled);
+				JsonSettings::Write();
+			}
+		}, box->lifetime());
+		controller->show(std::move(box));
 	}, container->lifetime());
 }
 
@@ -132,14 +145,22 @@ void AddJsonKeySequence(
 		const QString &langKey,
 		const QString &option,
 		KeySequenceDescriptor descriptor) {
-	const auto readable = descriptor.readable;
+	const auto labelText = descriptor.label;
+	const auto problem = descriptor.problem;
 	const auto valid = descriptor.valid;
+	auto refreshes = rpl::producer<>(
+		JsonSettings::Events(option) | rpl::to_empty);
+	if (descriptor.labelChanges) {
+		refreshes = rpl::merge(
+			std::move(refreshes),
+			descriptor.labelChanges());
+	}
 	auto label = rpl::single(
 		rpl::empty
 	) | rpl::then(
-		JsonSettings::Events(option) | rpl::to_empty
+		std::move(refreshes)
 	) | rpl::map([=] {
-		return readable(JsonSettings::GetString(option));
+		return labelText(option);
 	});
 	const auto about = descriptor.aboutLangKey;
 	Settings::AddButtonWithLabel(
@@ -155,6 +176,12 @@ void AddJsonKeySequence(
 				st::defaultInputField,
 				DHlang::RplTranslate(u"dh_key_sequence_placeholder"_q),
 				JsonSettings::GetString(option)));
+			const auto error = box->addRow(object_ptr<Ui::FlatLabel>(
+				box,
+				QString(),
+				st::boxDividerLabel));
+			error->setTextColorOverride(st::boxTextFgError->c);
+			error->hide();
 			box->addRow(object_ptr<Ui::FlatLabel>(
 				box,
 				DHlang::RplTranslate(about),
@@ -162,14 +189,29 @@ void AddJsonKeySequence(
 			box->setFocusCallback([=] {
 				field->setFocusFast();
 			});
+			const auto showProblem = [=](const QString &text) {
+				error->setText(text);
+				error->setVisible(!text.isEmpty());
+				if (!text.isEmpty()) {
+					field->showError();
+				}
+			};
 			const auto save = [=] {
 				const auto text = field->getLastText().trimmed();
 				if (!text.isEmpty() && !valid(text)) {
-					field->showError();
+					showProblem(DHlang::Translate(
+						u"dh_global_shortcut_invalid_about"_q));
 					return;
 				}
 				JsonSettings::Set(option, text);
 				JsonSettings::Write();
+				// The box stays open when the saved value doesn't work,
+				// so another combination can be tried right away.
+				const auto why = problem ? problem(option) : QString();
+				if (!why.isEmpty()) {
+					showProblem(why);
+					return;
+				}
 				box->closeBox();
 			};
 			field->submits(

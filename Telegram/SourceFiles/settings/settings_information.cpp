@@ -740,7 +740,7 @@ void SetupAccountsWrap(
 			const auto rect = QRectF(shift, shift, diameter, diameter);
 			auto hq = PainterHighQualityEnabler(p);
 			auto pen = st::windowBgActive->p; // The same as '+' in add.
-			bool use_default_rounding = DHSettings::JsonSettings::GetBool("use_default_rounding");
+			bool use_default_rounding = DHSettings::JsonSettings::GetBool(u"use_default_rounding"_q);
 			pen.setWidthF(line);
 			p.setPen(pen);
 			p.setBrush(Qt::NoBrush);
@@ -752,8 +752,8 @@ void SetupAccountsWrap(
 				auto width = rect.width();
 				p.drawRoundedRect(
 					rect, 
-					height * DHSettings::JsonSettings::GetInt("roundness") / 100, 
-					width * DHSettings::JsonSettings::GetInt("roundness") / 100
+					height * DHSettings::JsonSettings::GetInt(u"roundness"_q) / 100, 
+					width * DHSettings::JsonSettings::GetInt(u"roundness"_q) / 100
 				);
 			}
 		}

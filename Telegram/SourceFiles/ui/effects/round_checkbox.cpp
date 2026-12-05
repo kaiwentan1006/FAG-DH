@@ -415,14 +415,14 @@ void RoundImageCheckbox::paint(Painter &p, int x, int y, int outerWidth) const {
 			const auto pen = QPen(
 				segments ? _segments.front().brush : _st.selectFg->b,
 				segments ? _segments.front().width : _st.selectWidth);
-			bool use_default_rounding = DHSettings::JsonSettings::GetBool("use_default_rounding");
+			bool use_default_rounding = DHSettings::JsonSettings::GetBool(u"use_default_rounding"_q);
 			p.setPen(pen);
 			if (!radius) {
 				if (!use_default_rounding) {
 					p.drawRoundedRect(
 						outline,
-				 		outline.height() * DHSettings::JsonSettings::GetInt("roundness") / 100, 
-						outline.width() * DHSettings::JsonSettings::GetInt("roundness") / 100);
+				 		outline.height() * DHSettings::JsonSettings::GetInt(u"roundness"_q) / 100, 
+						outline.width() * DHSettings::JsonSettings::GetInt(u"roundness"_q) / 100);
 				}
 				else {
 					p.drawEllipse(outline);

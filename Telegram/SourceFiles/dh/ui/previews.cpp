@@ -26,7 +26,7 @@ void RoundnessPreview::paintEvent(QPaintEvent *e)  {
     PainterHighQualityEnabler hq(p);
 
     auto size = st::rndPreviewSize;
-    auto radius = size * (DHSettings::JsonSettings::GetInt("roundness") / 100.);
+    auto radius = size * (DHSettings::JsonSettings::GetInt(u"roundness"_q) / 100.);
 
     p.setPen(Qt::NoPen);
     p.setBrush(QBrush(st::rndPreviewFill));

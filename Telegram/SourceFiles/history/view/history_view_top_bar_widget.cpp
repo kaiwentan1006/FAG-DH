@@ -773,7 +773,7 @@ void TopBarWidget::infoClicked() {
 
 void TopBarWidget::backClicked() {
 	if (_activeChat.key.folder()) {
-		bool hide_all_chats_folder = DHSettings::JsonSettings::GetBool("hide_all_chats_folder");
+		bool hide_all_chats_folder = DHSettings::JsonSettings::GetBool(u"hide_all_chats_folder"_q);
 
 		if (hide_all_chats_folder) {
 			const auto filters = &_controller->session().data().chatsFilters();

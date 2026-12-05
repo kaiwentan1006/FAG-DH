@@ -13,6 +13,7 @@ https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 #include "dh/settings_menu/dh_settings_toggles.h"
 #include "dh/utils/dh_capture_protection.h"
 #include "dh/utils/dh_global_hotkeys.h"
+#include "dh/utils/dh_privacy.h"
 
 #include "dh/lang/dh_lang.h"
 
@@ -79,22 +80,72 @@ namespace Settings {
 			u"hide_stories"_q);
     }
 
-    void DHGeneral::SetupPrivacy(not_null<Ui::VerticalLayout *> container) {
+    void DHGeneral::SetupPrivacy(not_null<Ui::VerticalLayout *> container, not_null<Window::SessionController *> controller) {
 		if (!DHCaptureProtection::Supported()) {
 			return;
 		}
-		Ui::AddSkip(container);
-		Ui::AddDivider(container);
-		Ui::AddSkip(container);
-		Ui::AddSubsectionTitle(container, DHlang::RplTranslate(QString("dh_privacy")));
+		const auto section = [&](const QString &titleKey) {
+			Ui::AddSkip(container);
+			Ui::AddDivider(container);
+			Ui::AddSkip(container);
+			Ui::AddSubsectionTitle(container, DHlang::RplTranslate(titleKey));
+		};
+		const auto about = [&](const QString &langKey) {
+			Ui::AddSkip(container);
+			Ui::AddDividerText(container, DHlang::RplTranslate(langKey));
+		};
+
+		section(u"dh_privacy"_q);
 		DHSettings::AddJsonToggle(
 			container,
 			u"dh_screen_capture_protection"_q,
 			u"screen_capture_protection"_q);
-		Ui::AddSkip(container);
-		Ui::AddDividerText(
+		DHSettings::AddJsonToggle(
 			container,
-			DHlang::RplTranslate(QString("dh_screen_capture_protection_about")));
+			u"dh_privacy_curtain"_q,
+			u"privacy_curtain"_q);
+		about(u"dh_screen_capture_protection_about"_q);
+
+		Ui::AddSkip(container);
+		Ui::AddSubsectionTitle(container, DHlang::RplTranslate(u"dh_auto_lock"_q));
+		DHSettings::AddJsonToggle(
+			container,
+			u"dh_lock_on_system_lock"_q,
+			u"lock_on_system_lock"_q);
+		DHSettings::AddJsonToggle(
+			container,
+			u"dh_lock_on_minimize"_q,
+			u"lock_on_minimize"_q);
+		about(DHPrivacy::HasPasscode()
+			? u"dh_auto_lock_about"_q
+			: u"dh_auto_lock_no_passcode"_q);
+
+		Ui::AddSkip(container);
+		Ui::AddSubsectionTitle(container, DHlang::RplTranslate(u"dh_clipboard"_q));
+		DHSettings::AddJsonToggle(
+			container,
+			u"dh_clipboard_private"_q,
+			u"clipboard_private"_q);
+		DHSettings::AddJsonSlider(
+			container,
+			u"clipboard_clear_seconds"_q,
+			[](int seconds) {
+				return seconds
+					? DHlang::Translate(u"dh_clipboard_clear_after"_q).arg(seconds)
+					: DHlang::Translate(u"dh_clipboard_clear_never"_q);
+			});
+		about(u"dh_clipboard_about"_q);
+
+		section(u"dh_app_protection"_q);
+		const auto restartToggles = {
+			std::pair{ u"dh_protect_process_memory"_q, u"protect_process_memory"_q },
+			std::pair{ u"dh_block_untrusted_dlls"_q, u"block_untrusted_dlls"_q },
+			std::pair{ u"dh_block_legacy_hooks"_q, u"block_legacy_hooks"_q },
+		};
+		for (const auto &[langKey, option] : restartToggles) {
+			DHSettings::AddJsonRestartToggle(container, controller, langKey, option);
+		}
+		about(u"dh_app_protection_about"_q);
     }
 
     void DHGeneral::SetupGlobalShortcuts(not_null<Ui::VerticalLayout *> container, not_null<Window::SessionController *> controller) {
@@ -105,21 +156,20 @@ namespace Settings {
 		Ui::AddSubsectionTitle(container, DHlang::RplTranslate(u"dh_global_shortcuts"_q));
 		const auto descriptor = DHSettings::KeySequenceDescriptor{
 			.valid = DHGlobalHotkeys::IsValid,
-			.readable = DHGlobalHotkeys::ReadableText,
+			.label = DHGlobalHotkeys::StatusText,
+			.problem = DHGlobalHotkeys::ProblemText,
+			.labelChanges = DHGlobalHotkeys::StatusChanges,
 			.aboutLangKey = u"dh_global_shortcut_edit_about"_q,
 		};
-		DHSettings::AddJsonKeySequence(
-			container,
-			controller,
-			u"dh_global_shortcut_toggle_window"_q,
-			DHGlobalHotkeys::ToggleWindowSettingKey(),
-			descriptor);
-		DHSettings::AddJsonKeySequence(
-			container,
-			controller,
-			u"dh_global_shortcut_toggle_capture_protection"_q,
-			DHGlobalHotkeys::ToggleCaptureProtectionSettingKey(),
-			descriptor);
+		// One row per action, see DHGlobalHotkeys::Actions().
+		for (const auto &action : DHGlobalHotkeys::Actions()) {
+			DHSettings::AddJsonKeySequence(
+				container,
+				controller,
+				action.langKey,
+				action.settingKey,
+				descriptor);
+		}
 		Ui::AddSkip(container);
 		Ui::AddDividerText(
 			container,
@@ -129,7 +179,7 @@ namespace Settings {
     void DHGeneral::SetupFAGeneral(not_null<Ui::VerticalLayout *> container, not_null<Window::SessionController *> controller) {
 		Ui::AddSkip(container);
     	SetupGeneral(container, controller);
-    	SetupPrivacy(container);
+    	SetupPrivacy(container, controller);
     	SetupGlobalShortcuts(container, controller);
     }
 

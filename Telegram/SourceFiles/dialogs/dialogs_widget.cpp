@@ -1346,7 +1346,7 @@ void Widget::setupMainMenuToggle() {
 }
 
 void Widget::setupStories() {
-	bool hide_stories = DHSettings::JsonSettings::GetBool("hide_stories");
+	bool hide_stories = DHSettings::JsonSettings::GetBool(u"hide_stories"_q);
 	if (hide_stories) {
 		return;
 	}

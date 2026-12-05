@@ -233,11 +233,19 @@ void SponsoredMessages::inject(
 }
 
 bool SponsoredMessages::canHaveFor(not_null<History*> history) const {
-    return !DHSettings::JsonSettings::GetBool("disable_ads");
+	if (DHSettings::JsonSettings::GetBool(u"disable_ads"_q)) {
+		return false;
+	} else if (history->peer->isChannel()) {
+		return true;
+	} else if (const auto user = history->peer->asUser()) {
+		return user->isBot();
+	}
+	return false;
 }
 
 bool SponsoredMessages::canHaveFor(not_null<HistoryItem*> item) const {
-	return item->history()->peer->isBroadcast()
+	return !DHSettings::JsonSettings::GetBool(u"disable_ads"_q)
+		&& item->history()->peer->isBroadcast()
 		&& item->isRegular();
 }
 

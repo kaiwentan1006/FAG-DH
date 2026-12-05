@@ -8,6 +8,7 @@ https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 #include "core/launcher.h"
 
 #include "dh/settings/dh_settings.h"
+#include "dh/utils/dh_process_protection.h"
 #include "platform/platform_launcher.h"
 #include "platform/platform_specific.h"
 #include "base/options.h"
@@ -370,6 +371,9 @@ int Launcher::exec() {
 	base::options::init(cWorkingDir() + "tdata/experimental_options.json");
 	DHSettings::JsonSettings::Load();
 
+	// As early as the settings allow, before plugins and fonts load.
+	DHProcessProtection::Apply();
+
 	// Must be called after options are inited.
 	initHighDpi();
 
@@ -397,6 +401,10 @@ int Launcher::exec() {
 
 	DEBUG_LOG(("Telegram finished, result: %1").arg(result));
 
+	// Save the settings before a restart starts the next instance,
+	// otherwise it may read the old file.
+	DHSettings::JsonSettings::Finish();
+
 	if (!UpdaterDisabled() && cRestartingUpdate()) {
 		DEBUG_LOG(("Sandbox Info: executing updater to install update."));
 		if (!launchUpdater(UpdaterLaunch::PerformUpdate)) {
@@ -410,7 +418,6 @@ int Launcher::exec() {
 	CrashReports::Finish();
 	ThirdParty::finish();
 	Platform::finish();
-	DHSettings::JsonSettings::Finish();
 	Logs::finish();
 
 	return result;

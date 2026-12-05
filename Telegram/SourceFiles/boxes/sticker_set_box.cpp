@@ -8,6 +8,7 @@ https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 #include "boxes/sticker_set_box.h"
 
 #include "dh/lang/dh_lang.h"
+#include "dh/utils/telegram_helpers.h"
 
 #include "api/api_common.h"
 #include "api/api_toggling_media.h"
@@ -735,17 +736,11 @@ void StickerSetBox::updateButtons() {
 					: tr::lng_stickers_copied(tr::now));
 		};
 		const auto pack_owner = [=] {
-            auto ownerId = _inner->setId() >> 32;
-            if (_inner->setId() >> 24 & 0xff) { 
-                ownerId += 0x100000000;
-            }
-
-            QGuiApplication::clipboard()->setText(
-            QString::number(ownerId) 
-            );
-
-            showToast(u"ID copied."_q);;
-        };
+			// Same rule as the pack author in Message details.
+			const auto ownerId = getUserIdFromPackId(_inner->setId());
+			QGuiApplication::clipboard()->setText(QString::number(ownerId));
+			showToast(DHlang::Translate(u"dh_id_copied"_q));
+		};
 
 		const auto fillSetCreatorMenu = [&] {
 			using Filler = Fn<void(not_null<Ui::PopupMenu*>)>;

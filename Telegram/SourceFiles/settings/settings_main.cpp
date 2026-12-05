@@ -226,12 +226,14 @@ void Cover::initViewers() {
 		refreshNameGeometry(width());
 	}, lifetime());
 
-	bool hide_phone = DHSettings::JsonSettings::GetBool("hide_phone_number");
+	bool hide_phone = DHSettings::JsonSettings::GetBool(u"hide_phone_number"_q);
 
 	Info::Profile::PhoneValue(
 		_user
 	) | rpl::start_with_next([=](const TextWithEntities &value) {
-		_phone->setText(hide_phone ? QString("Phone hidden") : QString::fromStdString(value.text.toStdString()));
+		_phone->setText(hide_phone
+			? DHlang::Translate(u"dh_phone_hidden"_q)
+			: value.text);
 		refreshPhoneGeometry(width());
 	}, lifetime());
 

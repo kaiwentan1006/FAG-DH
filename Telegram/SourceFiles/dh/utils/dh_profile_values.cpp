@@ -24,7 +24,7 @@ QString IDString(not_null<PeerData*> peer) {
                                       : peerIsChannel(peer->id)
                                         ? peerToChannel(peer->id).bare
                                         : peer->id.value);
-    bool show_id_botapi = DHSettings::JsonSettings::GetBool("show_id_botapi");
+    bool show_id_botapi = DHSettings::JsonSettings::GetBool(u"show_id_botapi"_q);
     if (show_id_botapi) {
         if (peer->isChannel()) {
             resultId = QString::number(peerToChannel(peer->id).bare - kMaxChannelId).prepend("-");

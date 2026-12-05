@@ -117,6 +117,8 @@ private:
 	std::optional<Target> _target;
 	Press _press;
 	double _remainder = 0.;
+	int _deadZone = 0;
+	int _speed = 0;
 	Qt::MouseButtons _swallowReleases;
 	bool _cursorOverridden = false;
 	bool _replaying = false;
@@ -149,10 +151,19 @@ bool Scroller::eventFilter(QObject *object, QEvent *event) {
 		}
 		break;
 	case QEvent::KeyPress:
-		if (_state != State::None
-			&& static_cast<QKeyEvent*>(event)->key() == Qt::Key_Escape) {
-			stop();
-			return true;
+		if (_state != State::None) {
+			const auto key = static_cast<QKeyEvent*>(event)->key();
+			if (key == Qt::Key_Escape) {
+				stop();
+				return true;
+			} else if (key != Qt::Key_Shift
+				&& key != Qt::Key_Control
+				&& key != Qt::Key_Alt
+				&& key != Qt::Key_Meta) {
+				// Switching chats with the keyboard must not leave
+				// the next chat (or a hidden one) scrolling by itself.
+				stop();
+			}
 		}
 		break;
 	case QEvent::MouseMove:
@@ -170,6 +181,8 @@ bool Scroller::eventFilter(QObject *object, QEvent *event) {
 		if (static_cast<QApplicationStateChangeEvent*>(
 				event)->applicationState() != Qt::ApplicationActive) {
 			stop();
+			// Releases made in another app never reach this one.
+			_swallowReleases = Qt::NoButton;
 		}
 		break;
 	default:
@@ -188,7 +201,10 @@ bool Scroller::handlePress(
 		return true;
 	} else if (_state != State::None) {
 		return (e->button() == Qt::MiddleButton);
-	} else if (e->button() != Qt::MiddleButton
+	}
+	// A new press means an older swallowed release was lost.
+	_swallowReleases.setFlag(e->button(), false);
+	if (e->button() != Qt::MiddleButton
 		|| e->modifiers() != Qt::NoModifier
 		|| ClickHandler::getActive()
 		|| !DHSettings::JsonSettings::GetBool(EnabledSettingKey())) {
@@ -206,6 +222,8 @@ bool Scroller::handlePress(
 	};
 	_state = State::Pressed;
 	_remainder = 0.;
+	_deadZone = DHSettings::JsonSettings::GetInt(DeadZoneSettingKey());
+	_speed = DHSettings::JsonSettings::GetInt(SpeedSettingKey());
 	_timer.callEach(kTickInterval);
 	return true;
 }
@@ -279,40 +297,45 @@ void Scroller::replayPress() {
 		Qt::MiddleButton,
 		Qt::NoButton,
 		_press.modifiers);
+	// Reset even if a handler runs a nested event loop and throws.
 	_replaying = true;
+	const auto guard = gsl::finally([&] { _replaying = false; });
 	QApplication::sendEvent(receiver, &press);
 	if (const auto still = _press.receiver.data()) {
 		QApplication::sendEvent(still, &release);
 	}
-	_replaying = false;
 }
 
 bool Scroller::outsideDeadZone() const {
-	const auto dead = DHSettings::JsonSettings::GetInt(DeadZoneSettingKey());
-	return std::abs(QCursor::pos().y() - _press.global.y()) > dead;
+	return std::abs(QCursor::pos().y() - _press.global.y()) > _deadZone;
 }
 
 void Scroller::tick() {
-	if (!_target || !_target->widget) {
+	const auto widget = _target ? _target->widget.data() : nullptr;
+	if (!widget
+		|| !widget->isVisible()
+		|| !widget->window()->isActiveWindow()) {
+		// The list was closed, hidden by another section or window.
+		stop();
+		return;
+	} else if (_state != State::Sticky
+		&& !(QGuiApplication::mouseButtons() & Qt::MiddleButton)) {
+		// The release got lost: don't keep eating mouse moves.
 		stop();
 		return;
 	} else if (_state == State::Pressed) {
-		if (!(QGuiApplication::mouseButtons() & Qt::MiddleButton)) {
-			return;
-		} else if (!outsideDeadZone()) {
+		if (!outsideDeadZone()) {
 			return;
 		}
 		startScrolling(State::Holding);
 	}
 	const auto offset = QCursor::pos().y() - _press.global.y();
-	const auto dead = DHSettings::JsonSettings::GetInt(DeadZoneSettingKey());
-	const auto distance = std::abs(offset) - dead;
+	const auto distance = std::abs(offset) - _deadZone;
 	if (distance <= 0) {
 		_remainder = 0.;
 		return;
 	}
-	const auto speed = DHSettings::JsonSettings::GetInt(SpeedSettingKey());
-	_remainder += ((offset > 0) ? 1 : -1) * distance * speed / kSpeedDivider;
+	_remainder += ((offset > 0) ? 1 : -1) * distance * _speed / kSpeedDivider;
 	const auto delta = int(_remainder);
 	if (!delta) {
 		return;

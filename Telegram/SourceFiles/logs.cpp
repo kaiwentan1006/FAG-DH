@@ -337,7 +337,9 @@ void SetDebugEnabled(bool enabled) {
 }
 
 bool DebugEnabled() {
-	return DHSettings::JsonSettings::GetBool("debug_logs");
+	// Called from network threads, so no settings lookup here.
+	return DebugModeEnabled
+		|| DHSettings::JsonSettings::DebugLogsEnabled();
 }
 
 bool WritingEntry() {

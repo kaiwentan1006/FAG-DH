@@ -662,13 +662,13 @@ void InlineList::paintSingleBg(
 		const QRect &fill,
 		const QColor &color,
 		float64 opacity) const {
-	bool use_default_rounding = DHSettings::JsonSettings::GetBool("use_default_rounding");
+	bool use_default_rounding = DHSettings::JsonSettings::GetBool(u"use_default_rounding"_q);
 	p.setOpacity(opacity);
 	if (!areTags()) {
 		// const auto radius = fill.height() / 2.;
 		double radius;
 		if (!use_default_rounding) {
-			radius = DHSettings::JsonSettings::GetInt("roundness") / 100. * fill.height();
+			radius = DHSettings::JsonSettings::GetInt(u"roundness"_q) / 100. * fill.height();
 		}
 		else {
 			radius = fill.height() / 2.;

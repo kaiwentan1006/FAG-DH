@@ -911,9 +911,10 @@ void Poll::paintRecentVoters(
 	pen.setWidth(st::lineWidth);
 
 	auto created = false;
+	// The outline follows the userpic shape: custom radius or a circle.
+	const auto roundness = DHSettings::JsonSettings::UserpicRoundness();
 	for (auto &recent : _recentVoters) {
 		const auto was = !recent.userpic.null();
-		bool use_default_rounding = DHSettings::JsonSettings::GetBool("use_default_rounding");
 		recent.peer->paintUserpic(p, recent.userpic, x, y, size);
 		if (!was && !recent.userpic.null()) {
 			created = true;
@@ -922,11 +923,10 @@ void Poll::paintRecentVoters(
 			p.setPen(pen);
 			p.setBrush(Qt::NoBrush);
 			PainterHighQualityEnabler hq(p);
-			if (use_default_rounding) {
-				auto radius = DHSettings::JsonSettings::GetInt("roundness") / 100. * size;
+			if (roundness) {
+				const auto radius = *roundness * size;
 				p.drawRoundedRect(x, y, size, size, radius, radius);
-			}
-			else {
+			} else {
 				p.drawEllipse(x, y, size, size);
 			}
 		};

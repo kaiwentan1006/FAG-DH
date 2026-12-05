@@ -1831,7 +1831,7 @@ void SessionController::activateFirstChatsFilter() {
 	}
 	_filtersActivated = true;
 
-	bool hide_all_chats_folder = DHSettings::JsonSettings::GetBool("hide_all_chats_folder");
+	bool hide_all_chats_folder = DHSettings::JsonSettings::GetBool(u"hide_all_chats_folder"_q);
 	if (!hide_all_chats_folder)
 	{
 		setActiveChatsFilter(session().data().chatsFilters().defaultId());

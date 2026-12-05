@@ -133,7 +133,7 @@ void markAsOnline(not_null<Main::Session*> session) {
 }
 
 // stole from ayugram
-int getMediaSizeBytes(not_null<HistoryItem*> message) {
+int64 getMediaSizeBytes(not_null<HistoryItem*> message) {
 	if (!message->media()) {
 		return -1;
 	}
@@ -541,7 +541,7 @@ QString getMediaDC(not_null<HistoryItem*> message) {
 
 // thanks ayugram
 void MessageDetails(not_null<Ui::PopupMenu*> menu, HistoryItem *item) {
-    bool show_message_details = DHSettings::JsonSettings::GetBool("show_message_details");
+    bool show_message_details = DHSettings::JsonSettings::GetBool(u"show_message_details"_q);
     if (!show_message_details) {
         return;
     }

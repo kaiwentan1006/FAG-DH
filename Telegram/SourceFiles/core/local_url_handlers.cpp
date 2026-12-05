@@ -1653,7 +1653,7 @@ const std::vector<LocalUrlHandler> &LocalUrlHandlers() {
 			ResolveUniqueGift
 		},
 		{
-			u"^user/?(.+)?(#|$)"_q,
+			u"^user/?\\?(.+)(#|$)"_q,
 			DHUrlHandlers::ResolveUser
 		},
 		{
@@ -1682,7 +1682,7 @@ const std::vector<LocalUrlHandler> &LocalUrlHandlers() {
 		},
 		{
 			u"^([^\\?]+)(\\?|#|$)"_q,
-			DHUrlHandlers::HandleNothing
+			HandleUnknown
 		},
 	};
 	return Result;

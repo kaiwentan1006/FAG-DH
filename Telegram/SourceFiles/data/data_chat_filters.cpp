@@ -488,7 +488,7 @@ void ChatFilters::received(const QVector<MTPDialogFilter> &list) {
 	auto position = 0;
 	auto changed = false;
 
-	bool hide_all_chats_folder = DHSettings::JsonSettings::GetBool("hide_all_chats_folder");
+	bool hide_all_chats_folder = DHSettings::JsonSettings::GetBool(u"hide_all_chats_folder"_q);
 
 	for (const auto &filter : list) {
 		auto parsed = ChatFilter::FromTL(filter, _owner);
@@ -528,7 +528,7 @@ void ChatFilters::received(const QVector<MTPDialogFilter> &list) {
 
 void ChatFilters::apply(const MTPUpdate &update) {
 
-	bool hide_all_chats_folder = DHSettings::JsonSettings::GetBool("hide_all_chats_folder");
+	bool hide_all_chats_folder = DHSettings::JsonSettings::GetBool(u"hide_all_chats_folder"_q);
 
 	update.match([&](const MTPDupdateDialogFilter &data) {
 		if (const auto filter = data.vfilter()) {

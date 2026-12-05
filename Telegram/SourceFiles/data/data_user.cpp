@@ -501,16 +501,14 @@ bool UserData::isFake() const {
 }
 
 bool UserData::isPremium() const {
-	if (id) {
-		bool local_premium = DHSettings::JsonSettings::GetBool("local_premium");
-		if (local_premium) {
-			if (is_me(id.value)) {
-				return true;
-			}
-		}
+	// Called for almost every message and row: the cheap flag first,
+	// the account loop of is_me() only with local premium turned on.
+	if (flags() & UserDataFlag::Premium) {
+		return true;
 	}
-
-	return flags() & UserDataFlag::Premium;
+	return id
+		&& DHSettings::JsonSettings::GetBool(u"local_premium"_q)
+		&& is_me(id.value);
 }
 
 bool UserData::isBotInlineGeo() const {
