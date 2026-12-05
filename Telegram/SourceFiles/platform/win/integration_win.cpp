@@ -1,9 +1,9 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "platform/win/integration_win.h"
 
@@ -114,7 +114,7 @@ void WindowsIntegration::refreshCustomJumpList() {
 		}
 		auto titlePropVar = PROPVARIANT();
 		hr = InitPropVariantFromString(
-			QString("Quit FAgram").toStdWString().c_str(),
+			QString("Quit DHgram").toStdWString().c_str(),
 			&titlePropVar);
 		if (SUCCEEDED(hr)) {
 			hr = propertyStore->SetValue(PKEY_Title, titlePropVar);

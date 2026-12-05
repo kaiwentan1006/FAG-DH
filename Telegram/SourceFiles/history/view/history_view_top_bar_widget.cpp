@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "history/view/history_view_top_bar_widget.h"
 
-#include "fa/settings/fa_settings.h"
+#include "dh/settings/dh_settings.h"
 
 #include "history/history.h"
 #include "history/view/history_view_send_action.h"
@@ -773,7 +773,7 @@ void TopBarWidget::infoClicked() {
 
 void TopBarWidget::backClicked() {
 	if (_activeChat.key.folder()) {
-		bool hide_all_chats_folder = FASettings::JsonSettings::GetBool("hide_all_chats_folder");
+		bool hide_all_chats_folder = DHSettings::JsonSettings::GetBool("hide_all_chats_folder");
 
 		if (hide_all_chats_folder) {
 			const auto filters = &_controller->session().data().chatsFilters();

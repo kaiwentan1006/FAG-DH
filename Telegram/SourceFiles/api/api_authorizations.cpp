@@ -1,9 +1,9 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "api/api_authorizations.h"
 
@@ -35,7 +35,7 @@ Authorizations::Entry ParseEntry(const MTPDauthorization &data) {
 		|| isTest;
 
 	const auto appName = isDesktop
-		? u"FAgram Desktop%1"_q.arg(isTest ? " (GitHub)" : QString())
+		? u"DHgram Desktop%1"_q.arg(isTest ? " (GitHub)" : QString())
 		: qs(data.vapp_name());// + u" for "_q + qs(d.vplatform());
 	const auto appVer = [&] {
 		const auto version = qs(data.vapp_version());

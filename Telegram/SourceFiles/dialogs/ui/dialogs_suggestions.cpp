@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "dialogs/ui/dialogs_suggestions.h"
 
-#include "fa/settings/fa_settings.h"
+#include "dh/settings/dh_settings.h"
 
 #include "api/api_chat_participants.h"
 #include "apiwrap.h"
@@ -215,7 +215,7 @@ RecentRow::RecentRow(not_null<PeerData*> peer)
 : PeerListRow(peer)
 , _history(peer->owner().history(peer))
 , _mainAppText([&]() -> std::unique_ptr<Ui::Text::String> {
-	bool hide_open_webapp_button_chatlist = FASettings::JsonSettings::GetBool("hide_open_webapp_button_chatlist");
+	bool hide_open_webapp_button_chatlist = DHSettings::JsonSettings::GetBool("hide_open_webapp_button_chatlist");
 	if (!hide_open_webapp_button_chatlist) {
 		if (const auto user = peer->asUser()) {
 			if (user->botInfo && user->botInfo->hasMainApp) {

@@ -1,12 +1,12 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 
-#include "fa/settings/fa_settings.h"
+#include "dh/settings/dh_settings.h"
 
 #include "ui/userpic_view.h"
 
@@ -40,7 +40,7 @@ void ValidateUserpicCache(
 		|| (cloud && !view.empty.null())
 		|| (empty && empty != view.empty.get())
 		|| (empty && view.paletteVersion != version);
-	const auto roundness = FASettings::JsonSettings::UserpicRoundness();
+	const auto roundness = DHSettings::JsonSettings::UserpicRoundness();
 	if (!regenerate) {
 		return;
 	}

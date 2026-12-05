@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "core/local_url_handlers.h"
 
-#include "fa/url_handlers/fa_url_handlers.h"
+#include "dh/url_handlers/dh_url_handlers.h"
 
 #include "api/api_authorizations.h"
 #include "api/api_confirm_phone.h"
@@ -1638,7 +1638,7 @@ const std::vector<LocalUrlHandler> &LocalUrlHandlers() {
 		},
 	//	{
 	//		u"^user\\?(.+)(#|$)"_q,
-	//		FAUrlHandlers::ResolveUser
+	//		DHUrlHandlers::ResolveUser
 	//	},
 		{
 			u"^message/?\\?slug=([a-zA-Z0-9\\.\\_\\-]+)(&|$)"_q,
@@ -1654,19 +1654,19 @@ const std::vector<LocalUrlHandler> &LocalUrlHandlers() {
 		},
 		{
 			u"^user/?(.+)?(#|$)"_q,
-			FAUrlHandlers::ResolveUser
+			DHUrlHandlers::ResolveUser
 		},
 		{
-			u"^fa/?(.+)?(#|$)"_q,
-			FAUrlHandlers::HandleSomeText
+			u"^dh/?(.+)?(#|$)"_q,
+			DHUrlHandlers::HandleSomeText
 		},
 		{
 			u"^nya/?(.+)?(#|$)"_q,
-			FAUrlHandlers::HandleSomeText
+			DHUrlHandlers::HandleSomeText
 		},
 		{
 			u"^ayu/?(.+)?(#|$)"_q,
-			FAUrlHandlers::HandleSomeText
+			DHUrlHandlers::HandleSomeText
 		},
 		{
 			u"^call/?\\?slug=([a-zA-Z0-9\\.\\_\\-]+)(&|$)"_q,
@@ -1682,7 +1682,7 @@ const std::vector<LocalUrlHandler> &LocalUrlHandlers() {
 		},
 		{
 			u"^([^\\?]+)(\\?|#|$)"_q,
-			FAUrlHandlers::HandleNothing
+			DHUrlHandlers::HandleNothing
 		},
 	};
 	return Result;

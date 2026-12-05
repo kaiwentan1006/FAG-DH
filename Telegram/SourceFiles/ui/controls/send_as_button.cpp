@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "ui/controls/send_as_button.h"
 
-#include "fa/settings/fa_settings.h"
+#include "dh/settings/dh_settings.h"
 
 #include "ui/effects/cross_animation.h"
 #include "ui/painter.h"
@@ -46,7 +46,7 @@ void SendAsButton::paintEvent(QPaintEvent *e) {
 
 	const auto active = _activeAnimation.value(_active ? 1. : 0.);
 
-	bool use_default_rounding = FASettings::JsonSettings::GetBool("use_default_rounding");
+	bool use_default_rounding = DHSettings::JsonSettings::GetBool("use_default_rounding");
 
 	if (active < 1. && !_userpic.isNull()) {
 		p.drawImage(QRect(left, top, _st.size, _st.size), _userpic);
@@ -59,7 +59,7 @@ void SendAsButton::paintEvent(QPaintEvent *e) {
 		{
 			PainterHighQualityEnabler hq(p);
 			if (!use_default_rounding) {
-				auto radius = _st.size * FASettings::JsonSettings::GetInt("roundness") / 100;
+				auto radius = _st.size * DHSettings::JsonSettings::GetInt("roundness") / 100;
 				p.drawRoundedRect(left, top, _st.size, _st.size, radius, radius);
 			}
 			else {

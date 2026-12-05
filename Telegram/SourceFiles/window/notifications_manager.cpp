@@ -1,9 +1,9 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "window/notifications_manager.h"
 
@@ -11,7 +11,7 @@ https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
 #include "base/qt/qt_key_modifiers.h"
 #include "platform/platform_notifications_manager.h"
 #include "window/notifications_manager_default.h"
-#include "fa/utils/fa_capture_protection.h"
+#include "dh/utils/dh_capture_protection.h"
 #include "media/audio/media_audio_track.h"
 #include "media/audio/media_audio.h"
 #include "mtproto/mtproto_config.h"
@@ -195,7 +195,7 @@ void System::setManager(Fn<std::unique_ptr<Manager>()> create) {
 
 	// System drawn notifications can't be hidden from screen capture.
 	const auto nativeAllowed = Platform::Notifications::Enforced()
-		|| !FACaptureProtection::Active();
+		|| !DHCaptureProtection::Active();
 	if ((Core::App().settings().nativeNotifications()
 				|| Platform::Notifications::Enforced())
 			&& Platform::Notifications::Supported()

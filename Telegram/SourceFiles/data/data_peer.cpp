@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop application for the Telegram messaging service.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "data/data_peer.h"
 
-#include "fa/settings/fa_settings.h"
+#include "dh/settings/dh_settings.h"
 
 #include "api/api_sensitive_content.h"
 #include "data/data_user.h"
@@ -444,7 +444,7 @@ void PeerData::paintUserpic(
 	const auto ratio = style::DevicePixelRatio();
 	const auto forceCircle = (context.shape == Ui::PeerUserpicShape::Circle);
 
-	bool use_default_rounding = FASettings::JsonSettings::GetBool("use_default_rounding");
+	bool use_default_rounding = DHSettings::JsonSettings::GetBool("use_default_rounding");
 
 	if (use_default_rounding) {
 		Ui::ValidateUserpicCache(
@@ -474,8 +474,8 @@ void PeerData::paintUserpic(
 		QImage image = view.cached;
 		roundedRect.addRoundedRect(
 			QRect(x, y, size, size),
-			size * FASettings::JsonSettings::GetInt("roundness") / 100.,
-			size * FASettings::JsonSettings::GetInt("roundness") / 100.);
+			size * DHSettings::JsonSettings::GetInt("roundness") / 100.,
+			size * DHSettings::JsonSettings::GetInt("roundness") / 100.);
     	p.setClipPath(roundedRect);
 		p.drawImage(x, y, image);
 		p.restore();

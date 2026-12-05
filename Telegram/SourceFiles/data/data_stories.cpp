@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "data/data_stories.h"
 
-#include "fa/settings/fa_settings.h"
+#include "dh/settings/dh_settings.h"
 
 #include "base/unixtime.h"
 #include "apiwrap.h"
@@ -211,7 +211,7 @@ Main::Session &Stories::session() const {
 }
 
 void Stories::apply(const MTPDupdateStory &data) {
-	bool hide_stories = FASettings::JsonSettings::GetBool("hide_stories");
+	bool hide_stories = DHSettings::JsonSettings::GetBool("hide_stories");
 	if (hide_stories) {
 		return;
 	}
@@ -265,7 +265,7 @@ void Stories::apply(const MTPDupdateStory &data) {
 }
 
 void Stories::apply(const MTPDupdateReadStories &data) {
-	bool hide_stories = FASettings::JsonSettings::GetBool("hide_stories");
+	bool hide_stories = DHSettings::JsonSettings::GetBool("hide_stories");
 	if (hide_stories) {
 		return;
 	}
@@ -281,7 +281,7 @@ void Stories::apply(const MTPStoriesStealthMode &stealthMode) {
 }
 
 void Stories::apply(not_null<PeerData*> peer, const MTPPeerStories *data) {
-	bool hide_stories = FASettings::JsonSettings::GetBool("hide_stories");
+	bool hide_stories = DHSettings::JsonSettings::GetBool("hide_stories");
 	if (hide_stories) {
 		return;
 	}
@@ -298,7 +298,7 @@ void Stories::apply(not_null<PeerData*> peer, const MTPPeerStories *data) {
 }
 
 Story *Stories::applySingle(PeerId peerId, const MTPstoryItem &story) {
-	bool hide_stories = FASettings::JsonSettings::GetBool("hide_stories");
+	bool hide_stories = DHSettings::JsonSettings::GetBool("hide_stories");
 	if (hide_stories) {
 		return nullptr;
 	}

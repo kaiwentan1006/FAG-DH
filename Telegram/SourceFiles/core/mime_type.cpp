@@ -1,9 +1,9 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "core/mime_type.h"
 
@@ -20,7 +20,7 @@ namespace {
 
 [[nodiscard]] bool IsImageFromFirefox(not_null<const QMimeData*> data) {
 	// See https://bugs.telegram.org/c/6765/public
-	// See https://github.com/fajox1/fagramdesktop/issues/10564
+	// See https://github.com/telegramdesktop/tdesktop/issues/10564
 	//
 	// Usually we prefer pasting from URLs list instead of pasting from
 	// image data, because sometimes a file is copied together with an

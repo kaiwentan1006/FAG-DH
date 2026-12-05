@@ -1,9 +1,9 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "storage/storage_account.h"
 
@@ -101,7 +101,7 @@ enum { // Local Storage Keys
 	lskMediaLastPlaybackPositions = 0x1c, // no data
 	lskBotStorages = 0x1d, // data: PeerId botId
 
-	// FAgram keys are kept far from upstream ones to survive rebases.
+	// DHgram keys are kept far from upstream ones to survive rebases.
 	lskFALocalData = 0x100, // no data
 };
 

@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "ui/effects/outline_segments.h"
 
-#include "fa/settings/fa_settings.h"
+#include "dh/settings/dh_settings.h"
 
 namespace Ui {
 
@@ -18,7 +18,7 @@ void PaintOutlineSegments(
 		float64 fromFullProgress) {
 	Expects(!segments.empty());
 
-	bool use_default_rounding = FASettings::JsonSettings::GetBool("use_default_rounding");
+	bool use_default_rounding = DHSettings::JsonSettings::GetBool("use_default_rounding");
 
 	p.setBrush(Qt::NoBrush);
 	const auto count = std::min(int(segments.size()), kOutlineSegmentsMax);
@@ -26,8 +26,8 @@ void PaintOutlineSegments(
 		p.setPen(QPen(segments.front().brush, segments.front().width));
 		p.drawRoundedRect(
 			ellipse, 
-			ellipse.height() * FASettings::JsonSettings::GetInt("roundness") * 0.0102, 
-			ellipse.width() * FASettings::JsonSettings::GetInt("roundness") * 0.0102);
+			ellipse.height() * DHSettings::JsonSettings::GetInt("roundness") * 0.0102, 
+			ellipse.width() * DHSettings::JsonSettings::GetInt("roundness") * 0.0102);
 		return;
 	}
 	const auto small = 160;

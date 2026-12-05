@@ -1,14 +1,14 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "history/history_widget.h"
 
-#include "fa/lang/fa_lang.h"
-#include "fa/settings/fa_settings.h"
+#include "dh/lang/dh_lang.h"
+#include "dh/settings/dh_settings.h"
 
 #include "api/api_editing.h"
 #include "api/api_bot.h"
@@ -275,7 +275,7 @@ HistoryWidget::HistoryWidget(
 	st::historyComposeButton)
 , _discuss(
 	this,
-	FAlang::Translate("fa_discuss_button").toUpper(),
+	DHlang::Translate("dh_discuss_button").toUpper(),
 	st::historyComposeButton)
 , _reportMessages(this, QString(), st::historyComposeButton)
 , _attachToggle(this, st::historyAttach)
@@ -3356,7 +3356,7 @@ void HistoryWidget::updateControlsVisibility() {
 			toggleOne(_unblock);
 		};
 
-		bool discuss_button = FASettings::JsonSettings::GetBool("show_discuss_button");
+		bool discuss_button = DHSettings::JsonSettings::GetBool("show_discuss_button");
 		
 		if (isChoosingTheme()) {
 			_chooseTheme->show();
@@ -3387,7 +3387,7 @@ void HistoryWidget::updateControlsVisibility() {
 			toggle(_botStart);
 
 			const auto startToken = _peer->asUser()->botInfo->startToken;
-			bool showStartToken = FASettings::JsonSettings::GetBool("show_start_token");
+			bool showStartToken = DHSettings::JsonSettings::GetBool("show_start_token");
 			if (!startToken.isEmpty() && showStartToken) {
     			const auto s = QString("START (%1)").arg(startToken);
     			_botStart->setText(s);
@@ -6055,7 +6055,7 @@ void HistoryWidget::moveFieldControls() {
 		bottom - _botStart->height(),
 		width(),
 		_botStart->height());
-	bool discuss_button = FASettings::JsonSettings::GetBool("show_discuss_button");
+	bool discuss_button = DHSettings::JsonSettings::GetBool("show_discuss_button");
 	_botStart->setGeometry(fullWidthButtonRect);
 	_unblock->setGeometry(fullWidthButtonRect);
 	if (hasDiscussionGroup() && discuss_button) {

@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "history/history_item_components.h"
 
-#include "fa/lang/fa_lang.h"
+#include "dh/lang/dh_lang.h"
 
 #include "api/api_text_entities.h"
 #include "base/qt/qt_key_modifiers.h"
@@ -675,7 +675,7 @@ QString ReplyMarkupClickHandler::copyToClipboardContextItemText() const {
 	if (button) {
 		using Type = HistoryMessageMarkupButton::Type;
 		if (button->type == Type::Callback) {
-			return FAlang::Translate(QString("fa_copy_callback_data"));
+			return DHlang::Translate(QString("dh_copy_callback_data"));
 		}
 		return tr::lng_context_copy_link(tr::now);
 	}

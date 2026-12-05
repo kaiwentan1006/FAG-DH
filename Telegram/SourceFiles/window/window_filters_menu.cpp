@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "window/window_filters_menu.h"
 
-#include "fa/settings/fa_settings.h"
+#include "dh/settings/dh_settings.h"
 
 #include "mainwindow.h"
 #include "window/window_session_controller.h"
@@ -168,7 +168,7 @@ void FiltersMenu::scrollToButton(not_null<Ui::RpWidget*> widget) {
 }
 
 void FiltersMenu::refresh() {
-	bool hide_all_chats_folder = FASettings::JsonSettings::GetBool("hide_all_chats_folder");
+	bool hide_all_chats_folder = DHSettings::JsonSettings::GetBool("hide_all_chats_folder");
 
 	const auto filters = &_session->session().data().chatsFilters();
 	if (!filters->has() || _ignoreRefresh) {
@@ -436,7 +436,7 @@ void FiltersMenu::applyReorder(
 		return;
 	}
 
-	bool hide_all_chats_folder = FASettings::JsonSettings::GetBool("hide_all_chats_folder");
+	bool hide_all_chats_folder = DHSettings::JsonSettings::GetBool("hide_all_chats_folder");
 
 	const auto filters = &_session->session().data().chatsFilters();
 	const auto &list = filters->list();

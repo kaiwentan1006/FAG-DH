@@ -1,9 +1,9 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "platform/linux/specific_linux.h"
 
@@ -235,7 +235,7 @@ bool GenerateDesktopFile(
 	DEBUG_LOG(("App Info: placing .desktop file to %1").arg(targetPath));
 	if (!QDir(targetPath).exists()) QDir().mkpath(targetPath);
 
-	const auto sourceFile = u":/misc/org.fagram.desktop"_q;
+	const auto sourceFile = u":/misc/org.dhgram.desktop"_q;
 	const auto targetFile = targetPath
 		+ QGuiApplication::desktopFileName()
 		+ u".desktop"_q;
@@ -374,7 +374,7 @@ bool GenerateDesktopFile(
 		hashMd5Hex(d.constData(), d.size(), md5Hash);
 
 		if (!Core::Launcher::Instance().customWorkingDir()) {
-			QFile::remove(u"%1org.fagram._%2.desktop"_q.arg(
+			QFile::remove(u"%1org.dhgram._%2.desktop"_q.arg(
 				targetPath,
 				md5Hash));
 
@@ -383,7 +383,7 @@ bool GenerateDesktopFile(
 			hashMd5Hex(exePath.constData(), exePath.size(), md5Hash);
 		}
 
-		QFile::remove(u"%1org.fagram.%2.desktop"_q.arg(
+		QFile::remove(u"%1org.dhgram.%2.desktop"_q.arg(
 			targetPath,
 			md5Hash));
 	}
@@ -442,7 +442,7 @@ bool GenerateServiceFile(bool silent = false) {
 		const auto d = QFile::encodeName(QDir(cWorkingDir()).absolutePath());
 		hashMd5Hex(d.constData(), d.size(), md5Hash);
 
-		QFile::remove(u"%1org.fagram._%2.service"_q.arg(
+		QFile::remove(u"%1org.dhgram._%2.service"_q.arg(
 			targetPath,
 			md5Hash));
 	}
@@ -690,11 +690,11 @@ void start() {
 		}
 
 		if (!Core::UpdaterDisabled()) {
-			return u"org.fagram._%1"_q.arg(
+			return u"org.dhgram._%1"_q.arg(
 				Core::Launcher::Instance().instanceHash().constData());
 		}
 
-		return u"org.fagram.desktop"_q;
+		return u"org.dhgram.desktop"_q;
 	}());
 
 	LOG(("App ID: %1").arg(QGuiApplication::desktopFileName()));

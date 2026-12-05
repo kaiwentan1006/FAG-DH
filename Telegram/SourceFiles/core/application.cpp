@@ -1,16 +1,16 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "core/application.h"
 
-#include "fa/lang/fa_lang.h"
-#include "fa/utils/fa_capture_protection.h"
-#include "fa/utils/fa_global_hotkeys.h"
-#include "fa/ui/fa_autoscroll.h"
+#include "dh/lang/dh_lang.h"
+#include "dh/utils/dh_capture_protection.h"
+#include "dh/utils/dh_global_hotkeys.h"
+#include "dh/ui/dh_autoscroll.h"
 
 #include "data/data_abstract_structure.h"
 #include "data/data_channel.h"
@@ -266,16 +266,16 @@ void Application::run() {
 
 	startLocalStorage();
 
-	FAlang::Load(Lang::GetInstance().baseId(), Lang::GetInstance().id());
+	DHlang::Load(Lang::GetInstance().baseId(), Lang::GetInstance().id());
 	Lang::GetInstance().updated(
 	) | rpl::start_with_next([] {
-		FAlang::Load(Lang::GetInstance().baseId(), Lang::GetInstance().id());
+		DHlang::Load(Lang::GetInstance().baseId(), Lang::GetInstance().id());
 	}, _lifetime);
 
 	// Before any window is created, so none of them is ever captured.
-	FACaptureProtection::Start();
-	FAGlobalHotkeys::Start();
-	FAAutoscroll::Start();
+	DHCaptureProtection::Start();
+	DHGlobalHotkeys::Start();
+	DHAutoscroll::Start();
 
 	style::SetCustomFont(settings().customFontFamily());
 	style::internal::StartFonts();
@@ -1123,7 +1123,7 @@ bool Application::openInternalUrl(const QString &url, QVariant context) {
 }
 
 QString Application::changelogLink() const {
-	const auto base = u"https://github.com/FajoX1/fagramdesktop/blob/dev/changelog.txt"_q;
+	const auto base = u"https://github.com/kaiwentan1006/FAG-DH/blob/dev/changelog.txt"_q;
 	
 	return base;
 }

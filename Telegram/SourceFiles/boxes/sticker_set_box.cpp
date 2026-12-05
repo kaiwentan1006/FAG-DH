@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "boxes/sticker_set_box.h"
 
-#include "fa/lang/fa_lang.h"
+#include "dh/lang/dh_lang.h"
 
 #include "api/api_common.h"
 #include "api/api_toggling_media.h"
@@ -823,7 +823,7 @@ void StickerSetBox::updateButtons() {
 						[=] { share(); closeBox(); },
 						&st::menuIconShare);
 					(*menu)->addAction(
-						FAlang::Translate(QString("fa_pack_owner")),
+						DHlang::Translate(QString("dh_pack_owner")),
 						[=] { pack_owner(); closeBox(); },
 						&st::menuIconProfile);
 					(*menu)->popup(QCursor::pos());
@@ -878,7 +878,7 @@ void StickerSetBox::updateButtons() {
 							archive,
 							&st::menuIconArchive);
 						(*menu)->addAction(
-							FAlang::Translate(QString("fa_pack_owner")),
+							DHlang::Translate(QString("dh_pack_owner")),
 							[=] { pack_owner(); closeBox(); },
 							&st::menuIconProfile);
 					}

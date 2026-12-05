@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "logs.h"
 
-#include "fa/settings/fa_settings.h"
+#include "dh/settings/dh_settings.h"
 
 #include "platform/platform_specific.h"
 #include "core/crash_reports.h"
@@ -337,7 +337,7 @@ void SetDebugEnabled(bool enabled) {
 }
 
 bool DebugEnabled() {
-	return FASettings::JsonSettings::GetBool("debug_logs");
+	return DHSettings::JsonSettings::GetBool("debug_logs");
 }
 
 bool WritingEntry() {

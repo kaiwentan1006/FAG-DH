@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "dialogs/dialogs_row.h"
 
-#include "fa/settings/fa_settings.h"
+#include "dh/settings/dh_settings.h"
 
 #include "ui/chat/chat_theme.h" // CountAverageColor.
 #include "ui/color_contrast.h"
@@ -535,7 +535,7 @@ void Row::PaintCornerBadgeFrame(
 		? st::dialogsOnlineBadgeFgActive
 		: st::dialogsOnlineBadgeFg);
 
-	bool use_default_rounding = FASettings::JsonSettings::GetBool("use_default_rounding");
+	bool use_default_rounding = DHSettings::JsonSettings::GetBool("use_default_rounding");
 
 	if (use_default_rounding) {
 		q.drawEllipse(QRectF(
@@ -552,7 +552,7 @@ void Row::PaintCornerBadgeFrame(
 					size,
 					size
 				).marginsRemoved({ shrink, shrink, shrink, shrink });
-		auto radius = size * FASettings::JsonSettings::GetInt("roundness") / 100;
+		auto radius = size * DHSettings::JsonSettings::GetInt("roundness") / 100;
 		auto isVideoCallOrOnline = (peer->isChannel() && Data::ChannelHasActiveCall(peer->asChannel())) || online;
 
 		if (!isVideoCallOrOnline || (isVideoCallOrOnline)) {

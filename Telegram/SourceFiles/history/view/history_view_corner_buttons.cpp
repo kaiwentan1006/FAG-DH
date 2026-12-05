@@ -1,9 +1,9 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "history/view/history_view_corner_buttons.h"
 
@@ -116,7 +116,7 @@ void CornerButtons::mentionsClick() {
 	const auto already = (_delegate->cornerButtonsCurrentId().msg == msgId);
 
 	// Mark mention voice/video message as read.
-	// See https://github.com/fajox1/fagramdesktop/issues/5623
+	// See https://github.com/telegramdesktop/tdesktop/issues/5623
 	if (msgId && already) {
 		if (const auto item = thread->owner().message(history->peer, msgId)) {
 			if (const auto media = item->media()) {

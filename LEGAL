@@ -1,9 +1,16 @@
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial Telegram client based on Telegram Desktop.
 
-Copyright (c) 2024 The FAgram Desktop Authors.
+Copyright (c) 2026 The DHgram Desktop Authors.
 
-FAgram Desktop is free software: you can redistribute it and/or modify
+DHgram Desktop is based on FAgram Desktop,
+Copyright (c) 2024 The FAgram Desktop Authors,
+https://github.com/fajox1/fagramdesktop
+which is based on Telegram Desktop,
+Copyright (c) 2014-2024 John Preston and the Telegram Desktop Authors,
+https://github.com/telegramdesktop/tdesktop
+
+DHgram Desktop is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
 the Free Software Foundation, either version 3 of the License, or
 (at your option) any later version.
@@ -16,6 +23,6 @@ GNU General Public License for more details.
 In addition, as a special exception, the copyright holders give permission
 to link the code of portions of this program with the OpenSSL library.
 
-More information about the FAgram project: https://t.me/FAgramClient
+More information about the DHgram project: https://github.com/kaiwentan1006/FAG-DH
 
-Full license: https://github.com/fajox1/fagramdesktop/blob/master/LICENSE
+Full license: https://github.com/kaiwentan1006/FAG-DH/blob/main/LICENSE

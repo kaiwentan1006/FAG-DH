@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "history/view/media/history_view_media_grouped.h"
 
-#include "fa/ui/fa_media_blur.h"
+#include "dh/ui/dh_media_blur.h"
 
 #include "history/history_item_components.h"
 #include "history/history_item.h"
@@ -435,10 +435,10 @@ void GroupedMedia::draw(Painter &p, const PaintContext &context) const {
 		const auto partGeometry = part.geometry.translated(
 			0,
 			groupPadding.top());
-		FAMediaBlur::Paint(
+		DHMediaBlur::Paint(
 			p,
 			partGeometry,
-			FAMediaBlur::IsBlurred(part.content.get(), part.item),
+			DHMediaBlur::IsBlurred(part.content.get(), part.item),
 			[&](Painter &q) {
 				part.content->drawGrouped(
 					q,

@@ -1,9 +1,9 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "info/info_layer_widget.h"
 
@@ -217,7 +217,7 @@ bool LayerWidget::takeToThirdSection() {
 	//// the third section, so that when we close it we won't
 	//// shrink the window size.
 	////
-	//// See https://github.com/fajox1/fagramdesktop/issues/4091
+	//// See https://github.com/telegramdesktop/tdesktop/issues/4091
 	//localCopy->session()().settings().setThirdSectionExtendedBy(0);
 
 	//localCopy->session()().settings().setThirdSectionInfoEnabled(true);

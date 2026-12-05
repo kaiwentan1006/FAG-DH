@@ -27,7 +27,7 @@
 - Local tg premium
 - Changed changelog link
 - About text with tgd version
-- Fixed FAgram icon on some platforms
+- Fixed DHgram icon on some platforms
 - Updated to tdesktop v5.10.7
 
 1.1.5 (05.01.25)
@@ -62,10 +62,10 @@
 1.1.0 (22.11.24)
 
 — Easy choose server while adding account
-— Links tg://fa/restart tg://fa/quit tg://fa/update
-— Created FAgram section in FAgram Preferences menu
-— Update button moved to FAgram section
-— Added buttons restart and quit client in FAgram section
+— Links tg://dh/restart tg://dh/quit tg://dh/update
+— Created DHgram section in DHgram Preferences menu
+— Update button moved to DHgram section
+— Added buttons restart and quit client in DHgram section
 — Limit accounts set to 999 (premium too)
 — Fixed about box
 — Updated to tdesktop v5.8.1
@@ -74,7 +74,7 @@
 
 — Now you can turn off debug logs
 — Clean debug logs moved to Logs section
-— Switch on/off debug logs with tg://fa/switch_debug_logs link
+— Switch on/off debug logs with tg://dh/switch_debug_logs link
 — Hide custom background in chat (beta)
 — Added support German, French, Italian, Uzbek, Kazakh languages
 — Now if translation not found, it use english translation but if english translation not found it use key
@@ -82,7 +82,7 @@
 
 1.0.8 (08.11.24)
 
-— Multi language for FAgram preferences
+— Multi language for DHgram preferences
 — Updated to tdesktop v5.7.2
 
 1.0.7 (26.10.24)
@@ -90,8 +90,8 @@
 — DC Status view
 — Clean Debug Logs button
 — Fixed bio view in channels/chats
-— Moved Update FAgram button to "Others"
-— FAgram Settings renamed to FAgram Preferences
+— Moved Update DHgram button to "Others"
+— DHgram Settings renamed to DHgram Preferences
 — Some specials links like tg://fa tg://nya tg://ayu now are showing random text
 — Created answer "Not found." to links tg://... that not found
 — Added button Copy Callback to copy callback data of button
@@ -135,14 +135,14 @@
 — Api keys changed to our keys
 — Disable ads
 — Show start token in start of bot
-— Change recent stickers up to 100 in FAgram Settings
+— Change recent stickers up to 100 in DHgram Settings
 — Now you can change showing seconds of the message
 — List of users and channels with dev badges now parsing from fagram.fajox.one
-— Use FAgram Settings to control FAgram features
+— Use DHgram Settings to control DHgram features
 
 1.0.0 (19.09.24)
 
 — Seconds in time of message
-— Dev badge on fagram devs/channels
+— Dev badge on dhgram devs/channels
 — Button for moving to the first message of the chat
 — Logs of the app

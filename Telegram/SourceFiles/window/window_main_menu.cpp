@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "window/window_main_menu.h"
 
-#include "fa/settings/fa_settings.h"
+#include "dh/settings/dh_settings.h"
 
 #include "apiwrap.h"
 #include "base/event_filter.h"
@@ -384,7 +384,7 @@ MainMenu::MainMenu(
 
 	parentResized();
 
-	_telegram->setText(u"FAgram Desktop"_q);
+	_telegram->setText(u"DHgram Desktop"_q);
 	_version->setMarkedText(
 		Ui::Text::Link(
 			tr::lng_settings_current_version(
@@ -422,7 +422,7 @@ MainMenu::MainMenu(
 
 	initResetScaleButton();
 
-	if ((CanCheckSpecialEvent() && CheckSpecialEvent()) || FASettings::JsonSettings::GetBool("force_snow")) {
+	if ((CanCheckSpecialEvent() && CheckSpecialEvent()) || DHSettings::JsonSettings::GetBool("force_snow")) {
 		const auto snowLifetime = lifetime().make_state<rpl::lifetime>();
 		const auto rebuild = [=] {
 			const auto snowRaw = Ui::CreateChild<Ui::RpWidget>(this);

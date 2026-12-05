@@ -1,9 +1,9 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "intro/intro_start.h"
 
@@ -24,8 +24,8 @@ StartWidget::StartWidget(
 	not_null<Data*> data)
 : Step(parent, account, data, true) {
 	setMouseTracking(true);
-	setTitleText(rpl::single(u"FAgram Desktop"_q));
-	setDescriptionText(rpl::single(QString("Welcome to the FAgram Desktop!\nIt's fast and secure.")));
+	setTitleText(rpl::single(u"DHgram Desktop"_q));
+	setDescriptionText(rpl::single(QString("Welcome to the DHgram Desktop!\nIt's fast and secure.")));
 	show();
 }
 

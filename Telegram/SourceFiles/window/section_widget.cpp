@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "window/section_widget.h"
 
-#include "fa/settings/fa_settings.h"
+#include "dh/settings/dh_settings.h"
 
 #include "mainwidget.h"
 #include "mainwindow.h"
@@ -482,7 +482,7 @@ auto ChatThemeValueFromPeer(
 		peer
 	) | rpl::map([=](ResolvedTheme resolved)
 	-> rpl::producer<std::shared_ptr<Ui::ChatTheme>> {
-		bool disable_custom_chat_background = FASettings::JsonSettings::GetBool("disable_custom_chat_background");
+		bool disable_custom_chat_background = DHSettings::JsonSettings::GetBool("disable_custom_chat_background");
 		if (disable_custom_chat_background && resolved.paper && resolved.paper->media) {
 			resolved.paper = std::nullopt;
 		}

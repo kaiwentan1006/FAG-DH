@@ -10,7 +10,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "base/event_filter.h"
 #include "core/application.h"
 #include "core/shortcuts.h"
-#include "fa/lang/fa_lang.h"
+#include "dh/lang/dh_lang.h"
 #include "lang/lang_keys.h"
 #include "ui/text/text_utilities.h"
 #include "ui/widgets/buttons.h"
@@ -102,7 +102,7 @@ struct Labeled {
 		{ C::ShowChatPreview, tr::lng_shortcuts_show_chat_preview() },
 		{
 			C::ToggleMediaBlur,
-			FAlang::RplTranslate(u"fa_shortcut_toggle_media_blur"_q),
+			DHlang::RplTranslate(u"dh_shortcut_toggle_media_blur"_q),
 		},
 		separator,
 		{ C::JustSendMessage, tr::lng_shortcuts_just_send() },

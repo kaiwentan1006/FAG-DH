@@ -1,15 +1,15 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "settings/settings_main.h"
-#include "fa/settings_menu/fa_settings_menu.h"
+#include "dh/settings_menu/dh_settings_menu.h"
 
-#include "fa/lang/fa_lang.h"
-#include "fa/settings/fa_settings.h"
+#include "dh/lang/dh_lang.h"
+#include "dh/settings/dh_settings.h"
 
 #include "api/api_credits.h"
 #include "core/application.h"
@@ -226,7 +226,7 @@ void Cover::initViewers() {
 		refreshNameGeometry(width());
 	}, lifetime());
 
-	bool hide_phone = FASettings::JsonSettings::GetBool("hide_phone_number");
+	bool hide_phone = DHSettings::JsonSettings::GetBool("hide_phone_number");
 
 	Info::Profile::PhoneValue(
 		_user
@@ -633,8 +633,8 @@ void SetupSections(
 	};
 
 	addSection(
-    	FAlang::RplTranslate(QString("fa_client_preferences")),
-    	FA::Id(),
+    	DHlang::RplTranslate(QString("dh_client_preferences")),
+    	DH::Id(),
     	{ &st::menuIconFA }
 	);
 

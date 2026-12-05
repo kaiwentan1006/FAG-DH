@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "history/view/media/history_view_poll.h"
 
-#include "fa/settings/fa_settings.h"
+#include "dh/settings/dh_settings.h"
 
 #include "core/ui_integration.h" // Core::MarkedTextContext.
 #include "core/ui_integration.h" // TextContext
@@ -913,7 +913,7 @@ void Poll::paintRecentVoters(
 	auto created = false;
 	for (auto &recent : _recentVoters) {
 		const auto was = !recent.userpic.null();
-		bool use_default_rounding = FASettings::JsonSettings::GetBool("use_default_rounding");
+		bool use_default_rounding = DHSettings::JsonSettings::GetBool("use_default_rounding");
 		recent.peer->paintUserpic(p, recent.userpic, x, y, size);
 		if (!was && !recent.userpic.null()) {
 			created = true;
@@ -923,7 +923,7 @@ void Poll::paintRecentVoters(
 			p.setBrush(Qt::NoBrush);
 			PainterHighQualityEnabler hq(p);
 			if (use_default_rounding) {
-				auto radius = FASettings::JsonSettings::GetInt("roundness") / 100. * size;
+				auto radius = DHSettings::JsonSettings::GetInt("roundness") / 100. * size;
 				p.drawRoundedRect(x, y, size, size, radius, radius);
 			}
 			else {
