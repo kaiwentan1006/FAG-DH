@@ -129,8 +129,12 @@ BOOL CALLBACK CollectWindow(HWND hwnd, LPARAM param) {
 
 class Manager final {
 public:
-	Manager() {
+	Manager()
+	: _engaged(GetBool(MasterKey())) {
 		Events(MasterKey()) | rpl::start_with_next([=](const QString &) {
+			// Turning the "while DHgram is open" setting on or off also
+			// sets whether we hide right now.
+			_engaged = GetBool(MasterKey());
 			refresh();
 		}, _lifetime);
 		Events(ListKey()) | rpl::start_with_next([=](const QString &) {
@@ -145,7 +149,7 @@ public:
 	}
 
 	void refresh() {
-		const auto active = GetBool(MasterKey())
+		const auto active = _engaged
 			&& Core::IsAppLaunched()
 			&& !Core::Quitting();
 		if (active == _active) {
@@ -162,6 +166,22 @@ public:
 		if (_active) {
 			applyHiding();
 		}
+	}
+
+	bool toggle() {
+		setEngaged(!_engaged);
+		return _engaged;
+	}
+
+	void setEngaged(bool engaged) {
+		if (_engaged != engaged) {
+			_engaged = engaged;
+			refresh();
+		}
+	}
+
+	[[nodiscard]] bool hiding() const {
+		return _active;
 	}
 
 private:
@@ -232,6 +252,7 @@ private:
 		_hidden.clear();
 	}
 
+	bool _engaged = false;
 	bool _active = false;
 	HWINEVENTHOOK _hook = nullptr;
 	base::flat_set<QString> _chosen;
@@ -310,6 +331,34 @@ void SetChosen(const base::flat_set<QString> &programs) {
 	if (Instance) {
 		Instance->reapply();
 	}
+#endif // Q_OS_WIN
+}
+
+bool Toggle() {
+#ifdef Q_OS_WIN
+	if (!Instance) {
+		Instance = new Manager();
+	}
+	return Instance->toggle();
+#else // Q_OS_WIN
+	return false;
+#endif // Q_OS_WIN
+}
+
+void SetEngaged(bool engaged) {
+#ifdef Q_OS_WIN
+	if (!Instance) {
+		Instance = new Manager();
+	}
+	Instance->setEngaged(engaged);
+#endif // Q_OS_WIN
+}
+
+bool Hiding() {
+#ifdef Q_OS_WIN
+	return Instance && Instance->hiding();
+#else // Q_OS_WIN
+	return false;
 #endif // Q_OS_WIN
 }
 

@@ -12,6 +12,7 @@ https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 #include "dh/settings/dh_settings.h"
 #include "dh/utils/dh_capture_protection.h"
 #include "dh/utils/dh_privacy.h"
+#include "dh/utils/dh_app_hider.h"
 
 #include "base/flat_map.h"
 #include "base/invoke_queued.h"
@@ -106,6 +107,18 @@ void ToggleCaptureProtection() {
 		window->showToast(DHlang::Translate(active
 			? u"dh_screen_capture_protection_on"_q
 			: u"dh_screen_capture_protection_off"_q));
+	}
+}
+
+void ToggleHidePrograms() {
+	const auto hiding = DHAppHider::Toggle();
+	const auto window = Core::App().activePrimaryWindow();
+	if (window
+		&& !window->widget()->isHidden()
+		&& !window->widget()->isMinimized()) {
+		window->showToast(DHlang::Translate(hiding
+			? u"dh_hide_programs_on"_q
+			: u"dh_hide_programs_off"_q));
 	}
 }
 
@@ -402,6 +415,11 @@ const std::vector<Action> &Actions() {
 			.settingKey = u"toggle_screen_capture_protection_hotkey"_q,
 			.langKey = u"dh_global_shortcut_toggle_capture_protection"_q,
 			.callback = ToggleCaptureProtection,
+		},
+		{
+			.settingKey = u"toggle_hide_programs_hotkey"_q,
+			.langKey = u"dh_global_shortcut_toggle_hide_programs"_q,
+			.callback = ToggleHidePrograms,
 		},
 		{
 			.settingKey = u"panic_hotkey"_q,

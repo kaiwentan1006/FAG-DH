@@ -37,4 +37,11 @@ void Finish();
 [[nodiscard]] base::flat_set<QString> Chosen();
 void SetChosen(const base::flat_set<QString> &programs);
 
+// Turns the hiding on or off at any moment, for the global shortcut and
+// the panic action, without changing the saved "while DHgram is open"
+// setting. Toggle() returns the new intent (true means hiding now).
+bool Toggle();
+void SetEngaged(bool engaged);
+[[nodiscard]] bool Hiding();
+
 } // namespace DHAppHider

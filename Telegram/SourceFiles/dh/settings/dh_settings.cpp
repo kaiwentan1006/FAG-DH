@@ -260,6 +260,9 @@ const std::map<QString, Definition, std::greater<QString>> DefinitionMap {
 	{ "toggle_screen_capture_protection_hotkey", {
 		.type = SettingType::QStringSetting,
 		.defaultValue = QString(), }},
+	{ "toggle_hide_programs_hotkey", {
+		.type = SettingType::QStringSetting,
+		.defaultValue = QString(), }},
 
 	//   Middle button autoscroll
 	{ "middle_click_autoscroll", {

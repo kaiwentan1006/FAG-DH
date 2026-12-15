@@ -10,6 +10,7 @@ https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 
 #include "dh/lang/dh_lang.h"
 #include "dh/settings/dh_settings.h"
+#include "dh/utils/dh_app_hider.h"
 
 #include "base/invoke_queued.h"
 #include "base/timer.h"
@@ -343,6 +344,8 @@ public:
 					widget->windowState() | Qt::WindowMinimized);
 			}
 		});
+		// Also hide the windows of the chosen other programs.
+		DHAppHider::SetEngaged(true);
 		_clearTimer.cancel();
 		ClearOwnedClipboard();
 	}

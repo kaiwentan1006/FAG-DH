@@ -141,7 +141,10 @@
     "dh_hide_programs_title": "Hide other programs",
     "dh_hide_programs": "Hide the chosen programs while DHgram is open",
     "dh_hide_programs_choose": "Choose programs to hide",
-    "dh_hide_programs_about": "While DHgram is open, the windows of the programs you pick are hidden from the screen, the taskbar and Alt+Tab, so no one sees them, and they can't appear in a screenshot. The programs keep running and their windows come back when you close DHgram. Programs running as administrator can't be hidden.",
+    "dh_hide_programs_about": "While DHgram is open, the windows of the programs you pick are hidden from the screen, the taskbar and Alt+Tab, so no one sees them, and they can't appear in a screenshot or a screen share. The programs keep running and come back when you close DHgram. For a screen call, leave the toggle off so the programs stay usable, set a \"Hide or show the chosen programs\" shortcut under Global shortcuts, and press it to hide them for the share and again to bring them back. Programs running as administrator can't be hidden.",
     "dh_hide_programs_none": "No other program has an open window right now.",
-    "dh_hide_programs_not_running": "not running"
+    "dh_hide_programs_not_running": "not running",
+    "dh_global_shortcut_toggle_hide_programs": "Hide or show the chosen programs",
+    "dh_hide_programs_on": "Chosen programs hidden",
+    "dh_hide_programs_off": "Chosen programs shown"
 }
