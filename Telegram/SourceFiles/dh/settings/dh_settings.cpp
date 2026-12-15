@@ -242,25 +242,12 @@ const std::map<QString, Definition, std::greater<QString>> DefinitionMap {
 		.type = SettingType::BoolSetting,
 		.defaultValue = false, }},
 
-	//   Hide other programs' windows while DHgram is open, see
-	//   dh/utils/dh_app_hider.cpp. The list is newline-separated,
-	//   lowercased executable file names.
-	{ "hide_programs", {
-		.type = SettingType::BoolSetting,
-		.defaultValue = false, }},
-	{ "hidden_programs", {
-		.type = SettingType::QStringSetting,
-		.defaultValue = QString(), }},
-
 	//   Global shortcuts, QKeySequence portable text, empty turns off.
 	//   Off by default: a global shortcut takes its keys from every app.
 	{ "toggle_window_hotkey", {
 		.type = SettingType::QStringSetting,
 		.defaultValue = QString(), }},
 	{ "toggle_screen_capture_protection_hotkey", {
-		.type = SettingType::QStringSetting,
-		.defaultValue = QString(), }},
-	{ "toggle_hide_programs_hotkey", {
 		.type = SettingType::QStringSetting,
 		.defaultValue = QString(), }},
 
