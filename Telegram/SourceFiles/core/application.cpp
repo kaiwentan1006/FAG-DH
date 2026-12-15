@@ -11,6 +11,7 @@ https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 #include "dh/utils/dh_capture_protection.h"
 #include "dh/utils/dh_global_hotkeys.h"
 #include "dh/utils/dh_privacy.h"
+#include "dh/utils/dh_app_hider.h"
 #include "dh/ui/dh_autoscroll.h"
 
 #include "data/data_abstract_structure.h"
@@ -221,6 +222,9 @@ Application::~Application() {
 	// Release the system wide shortcuts before the windows go away.
 	DHGlobalHotkeys::Finish();
 
+	// Show again every window we hid of other programs.
+	DHAppHider::Finish();
+
 	if (_saveSettingsTimer && _saveSettingsTimer->isActive()) {
 		Local::writeSettings();
 	}
@@ -281,6 +285,7 @@ void Application::run() {
 	DHGlobalHotkeys::Start();
 	DHAutoscroll::Start();
 	DHPrivacy::Start();
+	DHAppHider::Start();
 
 	style::SetCustomFont(settings().customFontFamily());
 	style::internal::StartFonts();

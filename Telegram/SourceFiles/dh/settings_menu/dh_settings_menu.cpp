@@ -14,7 +14,9 @@ https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 #include "dh/settings_menu/sections/dh_general.h"
 #include "dh/settings_menu/sections/dh_chats.h"
 #include "dh/settings_menu/sections/dh_appearance.h"
+#include "dh/settings_menu/sections/dh_advanced.h"
 #include "dh/settings_menu/sections/dh_logs.h"
+#include "dh/utils/dh_app_hider.h"
 
 #include "dh/lang/dh_lang.h"
 #include "dh/settings/dh_settings.h"
@@ -102,6 +104,12 @@ namespace Settings {
 			DHlang::RplTranslate(QString("dh_appearance")),
 			DHAppearance::Id(),
 			{ &st::menuIconPalette });
+		if (DHAppHider::Supported()) {
+			addSection(
+				DHlang::RplTranslate(QString("dh_advanced")),
+				DHAdvanced::Id(),
+				{ &st::menuIconManage });
+		}
     	addSection(
 			DHlang::RplTranslate(QString("dh_debug_logs")),
 			DHLogs::Id(),
