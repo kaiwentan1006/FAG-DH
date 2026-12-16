@@ -759,6 +759,8 @@ PRIVATE
     dh/utils/dh_privacy.h
     dh/utils/dh_process_protection.cpp
     dh/utils/dh_process_protection.h
+    dh/utils/dh_protected_frame.cpp
+    dh/utils/dh_protected_frame.h
     dh/utils/dh_profile_values.cpp
     dh/utils/dh_profile_values.h
     dh/settings_menu/dh_settings_menu.cpp
@@ -773,6 +775,8 @@ PRIVATE
     dh/settings_menu/sections/dh_chats.h
     dh/settings_menu/sections/dh_appearance.cpp
     dh/settings_menu/sections/dh_appearance.h
+    dh/settings_menu/sections/dh_advanced.cpp
+    dh/settings_menu/sections/dh_advanced.h
     dh/settings_menu/sections/dh_logs.cpp
     dh/settings_menu/sections/dh_logs.h
     dh/url_handlers/dh_url_handlers.cpp

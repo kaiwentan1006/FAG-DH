@@ -11,6 +11,7 @@ https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 #include "dh/utils/dh_capture_protection.h"
 #include "dh/utils/dh_global_hotkeys.h"
 #include "dh/utils/dh_privacy.h"
+#include "dh/utils/dh_protected_frame.h"
 #include "dh/ui/dh_autoscroll.h"
 
 #include "data/data_abstract_structure.h"
@@ -220,6 +221,10 @@ void Application::closeAdditionalWindows() {
 Application::~Application() {
 	// Release the system wide shortcuts before the windows go away.
 	DHGlobalHotkeys::Finish();
+
+	// Release any program embedded in a protected frame, so it stays a
+	// normal window after DHgram closes instead of dying with the frame.
+	DHProtectedFrame::Finish();
 
 	if (_saveSettingsTimer && _saveSettingsTimer->isActive()) {
 		Local::writeSettings();
