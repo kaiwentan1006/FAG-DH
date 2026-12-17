@@ -28,7 +28,28 @@ https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 namespace Settings {
 namespace {
 
-void ChooseWindow(not_null<Ui::GenericBox*> box) {
+[[nodiscard]] QString ResultMessage(DHProtectedFrame::Result result) {
+	using Result = DHProtectedFrame::Result;
+	switch (result) {
+	case Result::Ok:
+		return DHlang::Translate(u"dh_protect_app_result_ok"_q);
+	case Result::OkBlackOnly:
+		return DHlang::Translate(u"dh_protect_app_result_black"_q);
+	case Result::Gone:
+		return DHlang::Translate(u"dh_protect_app_result_gone"_q);
+	case Result::AlreadyFramed:
+		return DHlang::Translate(u"dh_protect_app_result_already"_q);
+	case Result::AccessDenied:
+		return DHlang::Translate(u"dh_protect_app_result_denied"_q);
+	case Result::Failed:
+		break;
+	}
+	return DHlang::Translate(u"dh_protect_app_result_failed"_q);
+}
+
+void ChooseWindow(
+		not_null<Ui::GenericBox*> box,
+		not_null<Window::SessionController*> controller) {
 	box->setTitle(DHlang::RplTranslate(u"dh_protect_app_choose"_q));
 
 	box->addRow(object_ptr<Ui::FlatLabel>(
@@ -57,13 +78,17 @@ void ChooseWindow(not_null<Ui::GenericBox*> box) {
 		const auto label = window.exe.isEmpty()
 			? window.title
 			: (window.title + u" — "_q + window.exe);
+		const auto note = window.multiWindow
+			? DHlang::Translate(u"dh_protect_app_multi"_q)
+			: QString();
 		Settings::AddButtonWithLabel(
 			box->verticalLayout(),
 			rpl::single(label),
-			rpl::single(QString()),
+			rpl::single(note),
 			st::settingsButtonNoIcon
 		)->setClickedCallback([=] {
-			DHProtectedFrame::Embed(handle);
+			const auto result = DHProtectedFrame::Embed(handle);
+			controller->showToast(ResultMessage(result));
 			box->closeBox();
 		});
 	}
@@ -98,7 +123,9 @@ void DHAdvanced::SetupProtectedFrame(
 		rpl::single(QString()),
 		st::settingsButtonNoIcon
 	)->addClickHandler([=] {
-		controller->show(Box(ChooseWindow));
+		controller->show(Box([=](not_null<Ui::GenericBox*> box) {
+			ChooseWindow(box, controller);
+		}));
 	});
 
 	Ui::AddSkip(container);

@@ -143,5 +143,12 @@
     "dh_protect_app_choose": "Protect a program",
     "dh_protect_app_choose_about": "Pick a program's window. It moves into a DHgram frame that screen sharing, recording and remote desktop can't capture, while it stays visible and usable for you. Close the frame to give the window back.",
     "dh_protect_app_none": "No other program has a window to protect right now.",
-    "dh_protect_app_about": "The chosen window is placed inside a DHgram frame that is hidden from screen capture, so it stays on your monitor but not in a screen share or recording. Close the frame window to return the program to normal. Note: a program's own menus and pop-up dialogs open as separate windows and are NOT protected; if DHgram closes unexpectedly while a program is framed, that program's window may close with it. Works best for simple single-window programs. Programs running as administrator can't be framed."
+    "dh_protect_app_about": "The chosen window is placed inside a DHgram frame that is hidden from screen capture, so it stays on your monitor but not in a screen share or recording. Close the frame window to return the program to normal. Note: a program's own menus and pop-up dialogs open as separate windows and are NOT protected; if DHgram closes unexpectedly while a program is framed, that program's window may close with it. Works best for simple single-window programs. Programs running as administrator can't be framed.",
+    "dh_protect_app_multi": "has more windows",
+    "dh_protect_app_result_ok": "Protected. The window is now hidden from screen sharing and recording, and still usable for you. Close its DHgram frame to give it back.",
+    "dh_protect_app_result_black": "Framed. This version of Windows can only show the window as black in a capture, not remove it. It stays usable for you.",
+    "dh_protect_app_result_gone": "That window closed before it could be protected.",
+    "dh_protect_app_result_already": "That window is already inside a DHgram frame.",
+    "dh_protect_app_result_denied": "Windows wouldn't let DHgram frame that window. Programs running as administrator can't be protected unless DHgram also runs as administrator.",
+    "dh_protect_app_result_failed": "That window couldn't be framed. Try a simple single-window program."
 }
