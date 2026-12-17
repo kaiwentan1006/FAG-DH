@@ -1,36 +1,21 @@
 <div align="center">
 
-<img alt="Telegram" width="150x" src="https://github.com/FajoX1/fagramdesktop/blob/dev/Telegram/Resources/art/icon512@2x.png?raw=true">
+<img alt="DHgram" width="150x" src="Telegram/Resources/art/icon512@2x.png">
 
-<h1><a href='https://fagram.app'>FAgram Desktop</a></h1>
+<h1><a href='https://github.com/kaiwentan1006/FAG-DH'>DHgram Desktop</a></h1>
 
-#### This is the complete source code of FAgram Desktop.
+#### This is the complete source code of DHgram Desktop.
 
 </div>
 
 > ***✏️ Note that source code is published under GPLv3 with OpenSSL exception, the license is available [here][license].***
 
-<a href="https://t.me/FAgramClient"><img alt="Telegram" src="https://img.shields.io/badge/Telegram_Channel-0a0a0a?style=for-the-badge&logo=telegram"></a>
-<a href="https://t.me/FAgram_Group"><img alt="Telegram" src="https://img.shields.io/badge/Telegram_Chat-0a0a0a?style=for-the-badge&logo=telegram"></a>
-
-<div align="center">
-
-![[Preview of FAgram Desktop]][preview_image]
-
-</div>
-
 ## <h2><img src="https://github.com/hikariatama/assets/raw/master/680-it-developer-flat.webp" height="50" align="middle"> Supported systems</h2>
 
-The latest version is available for
+Builds are available on the [Releases](https://github.com/kaiwentan1006/FAG-DH/releases) page for
 
-* [Windows](https://t.me/FAgramWindows)
-* [Linux](https://t.me/FAgramLinux)
-
-## <h2 border="none"><img src="https://github.com/hikariatama/assets/raw/master/981-consultation-flat.webp" height="54" align="middle">Translation</h2>
-
-> You can help to translate FAgram.
-
-* <h3><b><a href="https://crowdin.com/project/fagram">Crowdin</a></b></h3>
+* Windows
+* Linux
 
 ## <h2><img src="https://github.com/hikariatama/assets/raw/master/1312-micro-sd-card-flat.webp" height="50" align="middle"> Third-party</h2>
 
@@ -66,6 +51,7 @@ The latest version is available for
 
 ## ❤️ Credits
 
+* [FAgram Desktop](https://github.com/fajox1/fagramdesktop), the project DHgram is based on
 * [Telegram Desktop](https://github.com/telegramdesktop/tdesktop)
 * [rabbitGram](https://github.com/rabbitGramDesktop)
 * [Ayugram](https://github.com/ayugram/AyugramDesktop)
@@ -76,16 +62,10 @@ The latest version is available for
 * [hikariatama (for emojis in readme)](https://github.com/hikariatama)
 
 [//]: # (LINKS)
-[fagram]: https://t.me/FAgramClient
-[fagram_desktop]: https://t.me/FAgramClient
-[telegram_desktop]: https://github.com/fajox1/fagramdesktop
 [telegram_api]: https://core.telegram.org
 [telegram_proto]: https://core.telegram.org/mtproto
 [license]: LICENSE
-[win]: https://t.me/FAgramWindows
-[linux]: https://t.me/FAgramLinux
 [win32_build]: docs/building-win.md
 [win64_build]: docs/building-win64.md
 [mac_build]: docs/building-mac.md
 [linux_build]: docs/building-linux.md
-[preview_image]: https://raw.githubusercontent.com/fajox1/fagramdesktop/dev/docs/assets/preview.png "Preview of FAgram Deskop"

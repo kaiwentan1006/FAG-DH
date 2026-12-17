@@ -1,9 +1,9 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "tray.h"
 
@@ -74,7 +74,7 @@ void Tray::rebuildMenu() {
 			_activeForTrayIconAction = Core::App().isActiveForTrayMenu();
 			return _activeForTrayIconAction
 				? tr::lng_minimize_to_tray(tr::now)
-				: QString("Open FAgram");
+				: QString("Open DHgram");
 		});
 
 		_tray.addAction(
@@ -95,7 +95,7 @@ void Tray::rebuildMenu() {
 			[=] { toggleSoundNotifications(); });
 	}
 
-	_tray.addAction(rpl::single(QString("Quit FAgram")), [] { Core::Quit(); });
+	_tray.addAction(rpl::single(QString("Quit DHgram")), [] { Core::Quit(); });
 
 	updateMenuText();
 }

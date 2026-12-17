@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "history/history_item_helpers.h"
 
-#include "fa/lang/fa_lang.h"
+#include "dh/lang/dh_lang.h"
 
 #include "api/api_text_entities.h"
 #include "boxes/premium_preview_box.h"
@@ -1239,7 +1239,7 @@ void CheckReactionNotificationSchedule(
 
 [[nodiscard]] TextWithEntities UnsupportedMessageText() {
 	auto result = TextWithEntities{
-		FAlang::Translate(u"fa_message_unsupported"_q)
+		DHlang::Translate(u"dh_message_unsupported"_q)
 	};
 	result.entities.push_front(
 		EntityInText(EntityType::Italic, 0, result.text.size()));

@@ -1,15 +1,15 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "history/view/media/history_view_media_unwrapped.h"
 
 #include "data/data_document.h"
 #include "data/data_session.h"
-#include "fa/ui/fa_media_blur.h"
+#include "dh/ui/dh_media_blur.h"
 #include "history/history.h"
 #include "history/view/media/history_view_media_common.h"
 #include "history/view/media/history_view_sticker.h"
@@ -161,10 +161,10 @@ void UnwrappedMedia::draw(Painter &p, const PaintContext &context) const {
 		const auto document = getDocument();
 		const auto blurred = document
 			&& document->sticker()
-			&& FAMediaBlur::IsBlurred(
-				FAMediaBlur::Kind::Sticker,
+			&& DHMediaBlur::IsBlurred(
+				DHMediaBlur::Kind::Sticker,
 				_parent->data());
-		FAMediaBlur::Paint(p, inner, blurred, [&](Painter &q) {
+		DHMediaBlur::Paint(p, inner, blurred, [&](Painter &q) {
 			_content->draw(q, context, inner);
 		});
 	}

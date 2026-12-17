@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "history/view/media/history_view_web_page.h"
 
-#include "fa/ui/fa_media_blur.h"
+#include "dh/ui/dh_media_blur.h"
 
 #include "core/application.h"
 #include "countries/countries_instance.h"
@@ -1010,10 +1010,10 @@ void WebPage::draw(Painter &p, const PaintContext &context) const {
 		} else if (const auto blurred = _photoMedia->thumbnailInline()) {
 			pix = blurred->pixSingle(size, args.blurred());
 		}
-		FAMediaBlur::Paint(
+		DHMediaBlur::Paint(
 			p,
 			style::rtlrect(inner.left() + paintw - pw, tshift, pw, ph, width()),
-			FAMediaBlur::IsBlurred(FAMediaBlur::Kind::Photo, _parent->data()),
+			DHMediaBlur::IsBlurred(DHMediaBlur::Kind::Photo, _parent->data()),
 			[&](Painter &q) {
 				q.drawPixmapLeft(
 					inner.left() + paintw - pw,
@@ -1181,10 +1181,10 @@ void WebPage::draw(Painter &p, const PaintContext &context) const {
 
 		p.translate(attachLeft, attachTop);
 
-		FAMediaBlur::Paint(
+		DHMediaBlur::Paint(
 			p,
 			QRect(0, 0, _attach->width(), _attach->height()),
-			FAMediaBlur::IsBlurred(_attach.get(), _parent->data()),
+			DHMediaBlur::IsBlurred(_attach.get(), _parent->data()),
 			[&](Painter &q) {
 				_attach->draw(q, context.translated(
 					-attachLeft,

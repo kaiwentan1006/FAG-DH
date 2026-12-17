@@ -1,14 +1,14 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "settings/settings_information.h"
 
-#include "fa/lang/fa_lang.h"
-#include "fa/settings/fa_settings.h"
+#include "dh/lang/dh_lang.h"
+#include "dh/settings/dh_settings.h"
 
 #include "ui/wrap/vertical_layout.h"
 #include "ui/wrap/vertical_layout_reorder.h"
@@ -740,7 +740,7 @@ void SetupAccountsWrap(
 			const auto rect = QRectF(shift, shift, diameter, diameter);
 			auto hq = PainterHighQualityEnabler(p);
 			auto pen = st::windowBgActive->p; // The same as '+' in add.
-			bool use_default_rounding = FASettings::JsonSettings::GetBool("use_default_rounding");
+			bool use_default_rounding = DHSettings::JsonSettings::GetBool(u"use_default_rounding"_q);
 			pen.setWidthF(line);
 			p.setPen(pen);
 			p.setBrush(Qt::NoBrush);
@@ -752,8 +752,8 @@ void SetupAccountsWrap(
 				auto width = rect.width();
 				p.drawRoundedRect(
 					rect, 
-					height * FASettings::JsonSettings::GetInt("roundness") / 100, 
-					width * FASettings::JsonSettings::GetInt("roundness") / 100
+					height * DHSettings::JsonSettings::GetInt(u"roundness"_q) / 100, 
+					width * DHSettings::JsonSettings::GetInt(u"roundness"_q) / 100
 				);
 			}
 		}
@@ -933,10 +933,10 @@ not_null<Ui::SlideWrap<Ui::SettingsButton>*> AccountsList::setupAdd() {
 	button->clicks(
 	) | rpl::start_with_next([=](Qt::MouseButton which) {
 		_contextMenu = base::make_unique_q<Ui::PopupMenu>(_outer);
-		_contextMenu->addAction(FAlang::Translate(QString("fa_production_server")), [=] {
+		_contextMenu->addAction(DHlang::Translate(QString("dh_production_server")), [=] {
 			add(Environment::Production);
 		});
-		_contextMenu->addAction(FAlang::Translate(QString("fa_test_server")), [=] {
+		_contextMenu->addAction(DHlang::Translate(QString("dh_test_server")), [=] {
 			add(Environment::Test);
 		});
 		_contextMenu->popup(QCursor::pos());

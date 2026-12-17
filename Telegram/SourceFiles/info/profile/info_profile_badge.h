@@ -1,9 +1,9 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #pragma once
 
@@ -42,7 +42,7 @@ enum class BadgeType : uchar {
 	Premium = 0x04,
 	Scam = 0x08,
 	Fake = 0x10,
-	FAgram = 0x20,
+	DHgram = 0x20,
 	Direct = 0x40,
 };
 inline constexpr bool is_flag_type(BadgeType) { return true; }

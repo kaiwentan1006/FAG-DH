@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "intro/intro_widget.h"
 
-#include "fa/lang/fa_lang.h"
+#include "dh/lang/dh_lang.h"
 
 #include "intro/intro_start.h"
 #include "intro/intro_phone.h"
@@ -267,7 +267,7 @@ void Widget::createLanguageLink() {
 		_changeLanguage->hide(anim::type::instant);
 		_changeLanguage->entity()->setClickedCallback([=] {
 			Lang::CurrentCloudManager().switchToLanguage(languageId);
-			FAlang::Load(Lang::GetInstance().baseId(), Lang::GetInstance().id());
+			DHlang::Load(Lang::GetInstance().baseId(), Lang::GetInstance().id());
 		});
 		_changeLanguage->toggle(
 			!_resetAccount && !_terms && _nextShown,

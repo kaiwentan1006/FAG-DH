@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "data/data_session.h"
 
-#include "fa/settings/fa_settings.h"
+#include "dh/settings/dh_settings.h"
 
 #include "main/main_session.h"
 #include "main/main_session_settings.h"
@@ -314,7 +314,7 @@ Session::Session(not_null<Main::Session*> session)
 			}
 		}, _lifetime);
 
-		bool hide_stories = FASettings::JsonSettings::GetBool("hide_stories");
+		bool hide_stories = DHSettings::JsonSettings::GetBool(u"hide_stories"_q);
 		if (!hide_stories) {
 			_stories->loadMore(Data::StorySourcesList::NotHidden);
 		}

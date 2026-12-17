@@ -1,9 +1,9 @@
 #define MyAppShortName "Telegram"
-#define MyAppName "FAgram Desktop"
+#define MyAppName "DHgram Desktop"
 #define MyAppPublisher "Telegram FZ-LLC"
-#define MyAppURL "https://t.me/FAgramClient"
+#define MyAppURL "https://github.com/kaiwentan1006/FAG-DH"
 #define MyAppExeName "Telegram.exe"
-#define MyAppId "53F49750-6209-4FBF-9CA8-7A333C87D1ED"
+#define MyAppId "87974B46-56B8-466A-B204-EAC651895A57"
 #define CurrentYear GetDateTimeString('yyyy','','')
 
 [Setup]
@@ -24,7 +24,7 @@ AllowNoIcons=yes
 OutputDir={#ReleasePath}
 SetupIconFile={#SourcePath}..\Resources\art\icon.ico
 UninstallDisplayName={#MyAppName}
-UninstallDisplayIcon={app}\FAgram.exe
+UninstallDisplayIcon={app}\DHgram.exe
 Compression=lzma
 SolidCompression=yes
 DisableStartupPrompt=yes
@@ -71,7 +71,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Name: "quicklaunchicon"; Description: "{cm:CreateQuickLaunchIcon}"; GroupDescription: "{cm:AdditionalIcons}"; OnlyBelowVersion: 0,6.1
 
 [Files]
-Source: "{#ReleasePath}\FAgram.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#ReleasePath}\DHgram.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#ReleasePath}\Updater.exe"; DestDir: "{app}"; Flags: ignoreversion
 #if MyBuildTarget != "winarm"
 Source: "{#ReleasePath}\{#ModulesFolder}\d3d\d3dcompiler_47.dll"; DestDir: "{app}\{#ModulesFolder}\d3d"; Flags: ignoreversion

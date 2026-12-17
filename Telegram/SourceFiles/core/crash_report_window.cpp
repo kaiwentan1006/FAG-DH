@@ -1,9 +1,9 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "core/crash_report_window.h"
 
@@ -200,7 +200,7 @@ NotStartedWindow::NotStartedWindow()
 : _label(this)
 , _log(this)
 , _close(this) {
-	_label.setText(u"Could not start FAgram Desktop!\nYou can see complete log below:"_q);
+	_label.setText(u"Could not start DHgram Desktop!\nYou can see complete log below:"_q);
 
 	_log.setPlainText(Logs::full());
 
@@ -342,9 +342,9 @@ LastCrashedWindow::LastCrashedWindow(
 		[=] { networkSettings(); });
 
 	if (_sendingState == SendingNoReport) {
-		_label.setText(u"Last time FAgram Desktop was not closed properly."_q);
+		_label.setText(u"Last time DHgram Desktop was not closed properly."_q);
 	} else {
-		_label.setText(u"Last time FAgram Desktop crashed :("_q);
+		_label.setText(u"Last time DHgram Desktop crashed :("_q);
 	}
 
 	if (_updaterData) {
@@ -435,9 +435,9 @@ LastCrashedWindow::LastCrashedWindow(
 	});
 	_saveReport.setText(u"SAVE TO FILE"_q);
 	connect(&_saveReport, &QPushButton::clicked, [=] { saveReport(); });
-	_getApp.setText(u"GET THE LATEST OFFICIAL VERSION OF FAgram Desktop"_q);
+	_getApp.setText(u"GET THE LATEST OFFICIAL VERSION OF DHgram Desktop"_q);
 	connect(&_getApp, &QPushButton::clicked, [=] {
-		QDesktopServices::openUrl(u"https://t.me/FAgramClient"_q);
+		QDesktopServices::openUrl(u"https://github.com/kaiwentan1006/FAG-DH"_q);
 	});
 
 	_send.setText(u"SEND CRASH REPORT"_q);
@@ -570,12 +570,12 @@ void LastCrashedWindow::checkingFinished() {
 	LOG(("Crash report check for sending done, result: %1").arg(QString::fromUtf8(result)));
 
 	if (result == "Old") {
-		_pleaseSendReport.setText(u"This report is about some old version of FAgram Desktop."_q);
+		_pleaseSendReport.setText(u"This report is about some old version of DHgram Desktop."_q);
 		_sendingState = SendingTooOld;
 		updateControls();
 		return;
 	} else if (result == "Unofficial") {
-		_pleaseSendReport.setText(u"You use some custom version of FAgram Desktop."_q);
+		_pleaseSendReport.setText(u"You use some custom version of DHgram Desktop."_q);
 		_sendingState = SendingUnofficial;
 		updateControls();
 		return;
@@ -863,7 +863,7 @@ void LastCrashedWindow::updateControls() {
 		h += _networkSettings.height() + padding;
 	}
 
-	QSize s(2 * padding + QFontMetrics(_label.font()).horizontalAdvance(u"Last time FAgram Desktop was not closed properly."_q) + padding + _networkSettings.width(), h);
+	QSize s(2 * padding + QFontMetrics(_label.font()).horizontalAdvance(u"Last time DHgram Desktop was not closed properly."_q) + padding + _networkSettings.width(), h);
 	if (s == size()) {
 		resizeEvent(0);
 	} else {

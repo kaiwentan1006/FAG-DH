@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "data/data_photo.h"
 
-#include "fa/ui/fa_media_blur.h"
+#include "dh/ui/dh_media_blur.h"
 
 #include "data/data_session.h"
 #include "data/data_reply_preview.h"
@@ -255,7 +255,7 @@ Image *PhotoData::getReplyPreview(
 Image *PhotoData::getReplyPreview(not_null<HistoryItem*> item) {
 	const auto media = item->media();
 	const auto spoiler = (media && media->hasSpoiler())
-		|| FAMediaBlur::IsItemMediaBlurred(item);
+		|| DHMediaBlur::IsItemMediaBlurred(item);
 	return getReplyPreview(item->fullId(), item->history()->peer, spoiler);
 }
 

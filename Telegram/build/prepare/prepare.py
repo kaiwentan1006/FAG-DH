@@ -472,7 +472,7 @@ win:
     msys64.exe
     del msys64.exe
 
-    if defined FA_REPO bash "%FA_REPO%\\build-local\\msys2-mirrors.sh"
+    if defined DH_REPO bash "%DH_REPO%\\build-local\\msys2-mirrors.sh"
     bash -c "pacman-key --init; pacman-key --populate; pacman -Syu --noconfirm"
     pacman -Syu --noconfirm ^
         make ^

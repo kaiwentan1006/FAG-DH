@@ -1,9 +1,9 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #pragma once
 
@@ -74,9 +74,9 @@ namespace Ui {
 struct ColorIndicesCompressed;
 } // namespace Ui
 
-namespace FAData {
+namespace DHData {
 class LocalStore;
-} // namespace FAData
+} // namespace DHData
 
 namespace Main {
 
@@ -201,7 +201,7 @@ public:
 	[[nodiscard]] Data::PromoSuggestions &promoSuggestions() const {
 		return *_promoSuggestions;
 	}
-	[[nodiscard]] FAData::LocalStore &faLocalStore() const {
+	[[nodiscard]] DHData::LocalStore &faLocalStore() const {
 		return *_faLocalStore;
 	}
 	[[nodiscard]] auto cachedReactionIconFactory() const
@@ -314,7 +314,7 @@ private:
 	const std::unique_ptr<Support::Helper> _supportHelper;
 	const std::unique_ptr<Support::FastButtonsBots> _fastButtonsBots;
 
-	const std::unique_ptr<FAData::LocalStore> _faLocalStore;
+	const std::unique_ptr<DHData::LocalStore> _faLocalStore;
 
 	std::shared_ptr<QImage> _selfUserpicView;
 	rpl::variable<bool> _premiumPossible = false;

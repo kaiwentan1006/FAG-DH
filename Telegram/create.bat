@@ -127,11 +127,11 @@ exit /b %errorlevel%
   set "Path=%1"
   (
     echo /*
-    echo This file is part of FAgram Desktop,
+    echo This file is part of DHgram Desktop,
     echo the unofficial desktop client based on Telegram Desktop.
     echo.
     echo For license and copyright information please follow this link:
-    echo https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+    echo https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
     echo */
   )> "SourceFiles\!Path!"
   exit /b

@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "ui/empty_userpic.h"
 
-#include "fa/settings/fa_settings.h"
+#include "dh/settings/dh_settings.h"
 
 #include "info/channel_statistics/earn/earn_icons.h"
 #include "ui/chat/chat_style.h"
@@ -341,7 +341,7 @@ void EmptyUserpic::paintCircle(
 		int y,
 		int outerWidth,
 		int size) const {
-	const auto roundness = FASettings::JsonSettings::UserpicRoundness();
+	const auto roundness = DHSettings::JsonSettings::UserpicRoundness();
 	paint(p, x, y, outerWidth, size, [&] {
 		if (roundness) {
 			const auto radius = size * *roundness;
@@ -359,7 +359,7 @@ void EmptyUserpic::paintRounded(
 		int outerWidth,
 		int size,
 		int radius) const {
-	const auto roundness = FASettings::JsonSettings::UserpicRoundness();
+	const auto roundness = DHSettings::JsonSettings::UserpicRoundness();
 	paint(p, x, y, outerWidth, size, [&] {
 		if (roundness) {
 			const auto custom = size * *roundness;
@@ -376,7 +376,7 @@ void EmptyUserpic::paintSquare(
 		int y,
 		int outerWidth,
 		int size) const {
-	const auto roundness = FASettings::JsonSettings::UserpicRoundness();
+	const auto roundness = DHSettings::JsonSettings::UserpicRoundness();
 	paint(p, x, y, outerWidth, size, [&] {
 		if (roundness) {
 			const auto radius = size * *roundness;
@@ -423,7 +423,7 @@ void EmptyUserpic::PaintSavedMessages(
 		const style::color &fg) {
 	x = style::RightToLeft() ? (outerWidth - x - size) : x;
 
-	const auto roundness = FASettings::JsonSettings::UserpicRoundness();
+	const auto roundness = DHSettings::JsonSettings::UserpicRoundness();
 
 	PainterHighQualityEnabler hq(p);
 	p.setBrush(std::move(bg));
@@ -469,7 +469,7 @@ void EmptyUserpic::PaintRepliesMessages(
 		const style::color &fg) {
 	x = style::RightToLeft() ? (outerWidth - x - size) : x;
 
-	const auto roundness = FASettings::JsonSettings::UserpicRoundness();
+	const auto roundness = DHSettings::JsonSettings::UserpicRoundness();
 
 	PainterHighQualityEnabler hq(p);
 	p.setBrush(bg);

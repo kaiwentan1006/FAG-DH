@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "data/components/sponsored_messages.h"
 
-#include "fa/settings/fa_settings.h"
+#include "dh/settings/dh_settings.h"
 
 #include "api/api_text_entities.h"
 #include "api/api_peer_search.h" // SponsoredSearchResult
@@ -233,11 +233,19 @@ void SponsoredMessages::inject(
 }
 
 bool SponsoredMessages::canHaveFor(not_null<History*> history) const {
-    return !FASettings::JsonSettings::GetBool("disable_ads");
+	if (DHSettings::JsonSettings::GetBool(u"disable_ads"_q)) {
+		return false;
+	} else if (history->peer->isChannel()) {
+		return true;
+	} else if (const auto user = history->peer->asUser()) {
+		return user->isBot();
+	}
+	return false;
 }
 
 bool SponsoredMessages::canHaveFor(not_null<HistoryItem*> item) const {
-	return item->history()->peer->isBroadcast()
+	return !DHSettings::JsonSettings::GetBool(u"disable_ads"_q)
+		&& item->history()->peer->isBroadcast()
 		&& item->isRegular();
 }
 

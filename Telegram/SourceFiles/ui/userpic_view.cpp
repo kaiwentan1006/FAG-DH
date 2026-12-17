@@ -1,12 +1,12 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 
-#include "fa/settings/fa_settings.h"
+#include "dh/settings/dh_settings.h"
 
 #include "ui/userpic_view.h"
 
@@ -35,41 +35,53 @@ void ValidateUserpicCache(
 	const auto full = QSize(size, size);
 	const auto version = style::PaletteVersion();
 	const auto shapeValue = static_cast<uint32>(shape) & 3;
+
+	// DHgram: optional custom corner radius for every userpic shape
+	// except the monoforum one, part of the cache key.
+	const auto roundness = DHSettings::JsonSettings::UserpicRoundness();
+	const auto roundnessKey = roundness
+		? std::clamp(int(std::lround(*roundness * 100)), 0, 100)
+		: -1;
+
 	const auto regenerate = (view.cached.size() != QSize(size, size))
 		|| (view.shape != shapeValue)
+		|| (view.roundness != roundnessKey)
 		|| (cloud && !view.empty.null())
 		|| (empty && empty != view.empty.get())
 		|| (empty && view.paletteVersion != version);
-	const auto roundness = FASettings::JsonSettings::UserpicRoundness();
 	if (!regenerate) {
 		return;
 	}
 	view.empty = empty;
 	view.shape = shapeValue;
+	view.roundness = roundnessKey;
 	view.paletteVersion = version;
 
 	const auto forum = (shape == PeerUserpicShape::Forum);
-	const auto radius = size * roundness.value_or(0.) / style::DevicePixelRatio();
+	const auto monoforum = (shape == PeerUserpicShape::Monoforum);
+
+	// Radius in pixels of the cached image, std::nullopt for a circle.
+	const auto radius = [&]() -> std::optional<float64> {
+		if (roundness) {
+			return size * *roundness;
+		} else if (forum) {
+			return size * Ui::ForumUserpicRadiusMultiplier();
+		}
+		return std::nullopt;
+	}();
 
 	if (cloud) {
 		view.cached = cloud->scaled(
 			full,
 			Qt::IgnoreAspectRatio,
 			Qt::SmoothTransformation);
-		if (shape == PeerUserpicShape::Monoforum) {
+		if (monoforum) {
 			view.cached = Ui::ApplyMonoforumShape(std::move(view.cached));
-		} else if (forum) {
-			if (!roundness) {
-				view.cached = Images::Round(
-					std::move(view.cached),
-					Images::CornersMask(size
-						* Ui::ForumUserpicRadiusMultiplier()
-						/ style::DevicePixelRatio()));
-			} else {
-				view.cached = Images::Round(
-					std::move(view.cached),
-					Images::CornersMask(radius));
-			}
+		} else if (radius) {
+			// CornersMask takes the radius in logical pixels.
+			view.cached = Images::Round(
+				std::move(view.cached),
+				Images::CornersMask(*radius / style::DevicePixelRatio()));
 		} else {
 			view.cached = Images::Circle(std::move(view.cached));
 		}
@@ -80,26 +92,10 @@ void ValidateUserpicCache(
 		view.cached.fill(Qt::transparent);
 
 		auto p = QPainter(&view.cached);
-		if (shape == PeerUserpicShape::Monoforum) {
+		if (monoforum) {
 			empty->paintMonoforum(p, 0, 0, size, size);
-		} else if (forum) {
-			if (!roundness) {
-				empty->paintRounded(
-					p,
-					0,
-					0,
-					size,
-					size,
-					size * Ui::ForumUserpicRadiusMultiplier());
-			} else {
-				empty->paintRounded(
-					p,
-					0,
-					0,
-					size,
-					size,
-					radius);
-			}
+		} else if (radius) {
+			empty->paintRounded(p, 0, 0, size, size, int(*radius));
 		} else {
 			empty->paintCircle(p, 0, 0, size, size);
 		}

@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "history/view/history_view_message.h"
 
-#include "fa/ui/fa_media_blur.h"
+#include "dh/ui/dh_media_blur.h"
 
 #include "api/api_suggest_post.h"
 #include "base/unixtime.h"
@@ -1421,10 +1421,10 @@ void Message::draw(Painter &p, const PaintContext &context) const {
 				&& context.highlightPathCache->isEmpty();
 			auto mediaPosition = QPoint(inner.left(), top);
 			p.translate(mediaPosition);
-			FAMediaBlur::Paint(
+			DHMediaBlur::Paint(
 				p,
 				QRect(0, 0, media->width(), mediaHeight),
-				FAMediaBlur::IsBlurred(media, data()),
+				DHMediaBlur::IsBlurred(media, data()),
 				[&](Painter &q) {
 					media->draw(q, context.translated(
 						-mediaPosition
@@ -1548,11 +1548,11 @@ void Message::draw(Painter &p, const PaintContext &context) const {
 		}
 	} else if (media && media->isDisplayed()) {
 		p.translate(g.topLeft());
-		FAMediaBlur::PaintKeepingOutside(
+		DHMediaBlur::PaintKeepingOutside(
 			p,
 			QRect(0, 0, media->width(), media->height()),
 			QRect(-g.left(), -g.top(), width(), height()),
-			FAMediaBlur::IsBlurred(media, data()),
+			DHMediaBlur::IsBlurred(media, data()),
 			[&](Painter &q) {
 				media->draw(q, context.translated(
 					-g.topLeft()

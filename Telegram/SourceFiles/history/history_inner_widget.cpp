@@ -1,14 +1,14 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "history/history_inner_widget.h"
 
-#include "fa/utils/telegram_helpers.h"
-#include "fa/data/fa_local_actions.h"
+#include "dh/utils/telegram_helpers.h"
+#include "dh/data/dh_local_actions.h"
 
 #include "chat_helpers/stickers_emoji_pack.h"
 #include "core/file_utilities.h"
@@ -2485,7 +2485,7 @@ void HistoryInner::showContextMenu(QContextMenuEvent *e, bool showFromTouch) {
 		}
 
 		MessageDetails(_menu, item);
-		FAData::AddMessageActions(
+		DHData::AddMessageActions(
 			_menu,
 			albumPartItem ? albumPartItem : item);
 	};
@@ -2808,7 +2808,7 @@ void HistoryInner::showContextMenu(QContextMenuEvent *e, bool showFromTouch) {
 					_widget->confirmDeleteSelected();
 				}, &st::menuIconDelete);
 			}
-			FAData::AddHideSelectedAction(
+			DHData::AddHideSelectedAction(
 				_menu,
 				session,
 				getSelectedItems(),
@@ -3068,7 +3068,7 @@ void HistoryInner::showContextMenu(QContextMenuEvent *e, bool showFromTouch) {
 					_widget->confirmDeleteSelected();
 				}, &st::menuIconDelete);
 			}
-			FAData::AddHideSelectedAction(
+			DHData::AddHideSelectedAction(
 				_menu,
 				session,
 				getSelectedItems(),

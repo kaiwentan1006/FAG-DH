@@ -1,14 +1,14 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "apiwrap.h"
 
-#include "fa/settings/fa_settings.h"
-#include "fa/utils/telegram_helpers.h"
+#include "dh/settings/dh_settings.h"
+#include "dh/utils/telegram_helpers.h"
 
 #include "api/api_authorizations.h"
 #include "api/api_attached_stickers.h"
@@ -3320,7 +3320,7 @@ void ApiWrap::sendAction(const SendAction &action) {
 		} else {
 			_session->data().histories().readInbox(action.history);
 		}
-		if (FASettings::JsonSettings::GetBool(u"mark_read_after_action"_q)) {
+		if (DHSettings::JsonSettings::GetBool(u"mark_read_after_action"_q)) {
 			const auto thread = topic
 				? static_cast<Data::Thread*>(topic)
 				: sublist

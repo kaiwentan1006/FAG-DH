@@ -1,14 +1,14 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "window/window_peer_menu.h"
 
-#include "fa/lang/fa_lang.h"
-#include "fa/data/fa_local_store.h"
+#include "dh/lang/dh_lang.h"
+#include "dh/data/dh_local_store.h"
 
 #include "base/call_delayed.h"
 #include "menu/menu_check_item.h"
@@ -900,7 +900,7 @@ void Filler::addBlockUser() {
 void Filler::addGoToFirstMessage()
 {
 	_addAction(
-		FAlang::Translate(QString("fa_go_to_first_message")),
+		DHlang::Translate(QString("dh_go_to_first_message")),
 		GoToFirstMessageHandler(_controller, _peer),
 		&st::menuIconGoToBeginning);
 }
@@ -911,7 +911,7 @@ void Filler::addShowLocallyHidden() {
 	const auto peerId = _peer->id;
 	if (const auto count = store->hiddenCount(peerId)) {
 		_addAction(
-			FAlang::Translate(u"fa_show_hidden_messages"_q).arg(count),
+			DHlang::Translate(u"dh_show_hidden_messages"_q).arg(count),
 			[=] {
 				if (const auto strong = weak.get()) {
 					strong->faLocalStore().unhide(peerId);
@@ -921,7 +921,7 @@ void Filler::addShowLocallyHidden() {
 	}
 	if (const auto count = store->hiddenSendersCount(peerId)) {
 		_addAction(
-			FAlang::Translate(u"fa_show_hidden_senders"_q).arg(count),
+			DHlang::Translate(u"dh_show_hidden_senders"_q).arg(count),
 			[=] {
 				if (const auto strong = weak.get()) {
 					strong->faLocalStore().unhideSenders(peerId);

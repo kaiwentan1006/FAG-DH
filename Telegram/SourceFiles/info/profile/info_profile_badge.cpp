@@ -1,9 +1,9 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "info/profile/info_profile_badge.h"
 
@@ -20,7 +20,7 @@ https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
 #include "ui/power_saving.h"
 #include "main/main_session.h"
 #include "styles/style_info.h"
-#include "styles/style_fagram_icons.h"
+#include "styles/style_dhgram_icons.h"
 
 namespace Info::Profile {
 namespace {
@@ -157,7 +157,7 @@ void Badge::setContent(Content content) {
 					: st::attentionButtonFg));
 			}, _view->lifetime());
 	} break;
-	case BadgeType::FAgram: {
+	case BadgeType::DHgram: {
 		const auto icon = &st::infoExteraBadge;
 		_view->resize(icon->size());
 		_view->paintRequest(

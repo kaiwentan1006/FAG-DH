@@ -1,8 +1,8 @@
-# This file is part of FAgram Desktop,
+# This file is part of DHgram Desktop,
 # the unofficial Telegram client based on tgd.
 
 # For license and copyright information please follow this link:
-# https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+# https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 
 add_library(td_ui OBJECT)
 init_non_host_target(td_ui)
@@ -12,8 +12,8 @@ include(lib_ui/cmake/generate_styles.cmake)
 include(cmake/generate_numbers.cmake)
 
 set(style_files
-    fa/ui/fagram_icons.style
-    fa/ui/fa_styles.style
+    dh/ui/dhgram_icons.style
+    dh/ui/dh_styles.style
 
     ui/td_common.style
     ui/filter_icons.style

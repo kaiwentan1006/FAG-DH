@@ -1,7 +1,25 @@
 name: Release Build for Windows
 
+# Builds DHgram Desktop for Windows x64 on every push to these branches,
+# or by hand (Actions -> Release Build for Windows -> Run workflow).
+# Needs the repository secrets API_ID_CONFIG and API_HASH_CONFIG,
+# your own values from https://my.telegram.org -> API development tools.
 on:
   workflow_dispatch:
+  push:
+    branches: [main, dhgram-rebrand]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - 'build-local/*.bat'
+      - 'build-local/*.py'
+      - 'build-local/*.sh'
+      - 'build-local/*.txt'
+
+# A newer push replaces the build still running for the same branch.
+concurrency:
+  group: win-release-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
 
@@ -41,11 +59,34 @@ jobs:
         with:
           arch: ${{ matrix.arch }}
 
+      - name: Check API credentials
+        shell: bash
+        env:
+          API_ID: ${{ secrets.API_ID_CONFIG }}
+          API_HASH: ${{ secrets.API_HASH_CONFIG }}
+        run: |
+          if [ -z "$API_ID" ] || [ -z "$API_HASH" ]; then
+            echo "::error::Add the repository secrets API_ID_CONFIG and API_HASH_CONFIG (Settings -> Secrets and variables -> Actions), values from https://my.telegram.org."
+            exit 1
+          fi
+
       - name: Clone repository
         uses: actions/checkout@v4
         with:
           submodules: recursive
           path: ${{ env.TBUILD }}\${{ env.REPO_NAME }}
+
+      # DHgram changes to the submodules, see build-local/patches.
+      - name: Apply submodule patches
+        shell: bash
+        run: |
+          cd "$TBUILD/$REPO_NAME"
+          for patch in build-local/patches/*.patch; do
+            [ -e "$patch" ] || continue
+            name=$(basename "$patch" .patch)
+            echo "Applying $patch to Telegram/$name"
+            git -C "Telegram/$name" apply --whitespace=nowarn "$PWD/$patch"
+          done
 
       - name: Set up environment paths
         shell: bash
@@ -95,7 +136,7 @@ jobs:
       - name: Build Configuration Matrix
         shell: bash
         run: |
-          ARTIFACT_NAME="Telegram"
+          ARTIFACT_NAME="DHgram"
           ARCH=""
 
           if [ -n "${{ matrix.arch }}" ]; then

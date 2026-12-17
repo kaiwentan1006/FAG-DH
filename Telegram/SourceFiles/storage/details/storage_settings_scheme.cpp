@@ -1,9 +1,9 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "storage/details/storage_settings_scheme.h"
 
@@ -30,7 +30,7 @@ using Cache::Database;
 
 [[nodiscard]] bool NoTimeLimit(qint32 storedLimitValue) {
 	// This is a workaround for a bug in storing the cache time limit.
-	// See https://github.com/fajox1/fagramdesktop/issues/5611
+	// See https://github.com/telegramdesktop/tdesktop/issues/5611
 	return !storedLimitValue
 		|| (storedLimitValue == qint32(std::numeric_limits<int32>::max()))
 		|| (storedLimitValue == qint32(std::numeric_limits<int64>::max()));

@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop application for the Telegram messaging service.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "data/data_peer.h"
 
-#include "fa/settings/fa_settings.h"
+#include "dh/settings/dh_settings.h"
 
 #include "api/api_sensitive_content.h"
 #include "data/data_user.h"
@@ -438,48 +438,10 @@ void PeerData::paintUserpic(
 		return;
 	}
 	const auto size = context.size;
-	const auto x = context.position.x();
-	const auto y = context.position.y();
 	const auto cloud = userpicCloudImage(view);
 	const auto ratio = style::DevicePixelRatio();
-	const auto forceCircle = (context.shape == Ui::PeerUserpicShape::Circle);
-
-	bool use_default_rounding = FASettings::JsonSettings::GetBool("use_default_rounding");
-
-	if (use_default_rounding) {
-		Ui::ValidateUserpicCache(
-			view,
-			cloud,
-			cloud ? nullptr : ensureEmptyUserpic().get(),
-			size * ratio,
-			!forceCircle && isForum() 
-				? Ui::PeerUserpicShape::Forum 
-				: Ui::PeerUserpicShape::Circle);
-		p.drawImage(QRect(x, y, size, size), view.cached);
-	}
-	
-	else {
-		Ui::ValidateUserpicCache(
-			view,
-			cloud,
-			cloud ? nullptr : ensureEmptyUserpic().get(),
-			size * ratio,
-			isForum() 
-				? Ui::PeerUserpicShape::Forum 
-				: Ui::PeerUserpicShape::Circle);
-
-		p.save();
-		auto hq = PainterHighQualityEnabler(p);
-		QPainterPath roundedRect;
-		QImage image = view.cached;
-		roundedRect.addRoundedRect(
-			QRect(x, y, size, size),
-			size * FASettings::JsonSettings::GetInt("roundness") / 100.,
-			size * FASettings::JsonSettings::GetInt("roundness") / 100.);
-    	p.setClipPath(roundedRect);
-		p.drawImage(x, y, image);
-		p.restore();
-	}
+	// Custom roundness is applied by Ui::ValidateUserpicCache itself,
+	// so a userpic is validated and drawn once.
 	if (context.shape == Ui::PeerUserpicShape::Auto) {
 		context.shape = isForum()
 			? Ui::PeerUserpicShape::Forum

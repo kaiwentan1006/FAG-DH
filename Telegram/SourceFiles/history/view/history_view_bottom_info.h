@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #pragma once
 
-#include "fa/settings/fa_settings.h"
+#include "dh/settings/dh_settings.h"
 #include "history/view/history_view_object.h"
 #include "ui/text/text.h"
 #include "base/flags.h"

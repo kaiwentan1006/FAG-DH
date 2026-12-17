@@ -1,13 +1,13 @@
 /*
-This file is part of FAgram Desktop,
+This file is part of DHgram Desktop,
 the unofficial desktop client based on Telegram Desktop.
 
 For license and copyright information please follow this link:
-https://github.com/fajox1/fagramdesktop/blob/master/LEGAL
+https://github.com/kaiwentan1006/FAG-DH/blob/main/LEGAL
 */
 #include "data/data_media_types.h"
 
-#include "fa/ui/fa_media_blur.h"
+#include "dh/ui/dh_media_blur.h"
 
 #include "base/random.h"
 #include "boxes/send_credits_box.h" // CreditsEmoji.
@@ -197,7 +197,7 @@ template <typename MediaType>
 		const std::shared_ptr<PhotoMedia> &media,
 		ImageRoundRadius radius,
 		bool spoiler) {
-	spoiler = spoiler || FAMediaBlur::IsItemMediaBlurred(item);
+	spoiler = spoiler || DHMediaBlur::IsItemMediaBlurred(item);
 	const auto photo = media->owner();
 	const auto counted = CountCacheKey(photo, radius, spoiler);
 	if (const auto small = media->image(PhotoSize::Small)) {
@@ -227,7 +227,7 @@ template <typename MediaType>
 		bool spoiler) {
 	Expects(media->owner()->hasThumbnail());
 
-	spoiler = spoiler || FAMediaBlur::IsItemMediaBlurred(item);
+	spoiler = spoiler || DHMediaBlur::IsItemMediaBlurred(item);
 	const auto document = media->owner();
 	if (const auto thumbnail = media->thumbnail()) {
 		const auto readyCacheKey = CountCacheKey(document, radius, spoiler);
@@ -890,7 +890,7 @@ Image *MediaPhoto::replyPreview() const {
 
 bool MediaPhoto::replyPreviewLoaded() const {
 	return _photo->replyPreviewLoaded(
-		_spoiler || FAMediaBlur::IsItemMediaBlurred(parent()));
+		_spoiler || DHMediaBlur::IsItemMediaBlurred(parent()));
 }
 
 TextWithEntities MediaPhoto::notificationText() const {
@@ -1142,7 +1142,7 @@ Image *MediaFile::replyPreview() const {
 
 bool MediaFile::replyPreviewLoaded() const {
 	return _document->replyPreviewLoaded(
-		_spoiler || FAMediaBlur::IsItemMediaBlurred(parent()));
+		_spoiler || DHMediaBlur::IsItemMediaBlurred(parent()));
 }
 
 ItemPreview MediaFile::toPreview(ToPreviewOptions options) const {
@@ -1903,7 +1903,7 @@ Image *MediaWebPage::replyPreview() const {
 }
 
 bool MediaWebPage::replyPreviewLoaded() const {
-	const auto spoiler = FAMediaBlur::IsItemMediaBlurred(parent());
+	const auto spoiler = DHMediaBlur::IsItemMediaBlurred(parent());
 	if (const auto document = MediaWebPage::document()) {
 		return document->replyPreviewLoaded(spoiler);
 	} else if (const auto photo = MediaWebPage::photo()) {
@@ -2031,7 +2031,7 @@ Image *MediaGame::replyPreview() const {
 }
 
 bool MediaGame::replyPreviewLoaded() const {
-	const auto spoiler = FAMediaBlur::IsItemMediaBlurred(parent());
+	const auto spoiler = DHMediaBlur::IsItemMediaBlurred(parent());
 	if (const auto document = _game->document) {
 		return document->replyPreviewLoaded(spoiler);
 	} else if (const auto photo = _game->photo) {
@@ -2149,7 +2149,7 @@ Image *MediaInvoice::replyPreview() const {
 }
 
 bool MediaInvoice::replyPreviewLoaded() const {
-	const auto spoiler = FAMediaBlur::IsItemMediaBlurred(parent());
+	const auto spoiler = DHMediaBlur::IsItemMediaBlurred(parent());
 	if (const auto photo = _invoice.photo) {
 		return photo->replyPreviewLoaded(spoiler);
 	}
